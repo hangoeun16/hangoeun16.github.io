@@ -1,0 +1,36 @@
+/* The Stray Asterisk — additive styles; load after existing site CSS. */
+.stray-format-study, .stray-table, .stray-evidence, .stray-chart,
+.stray-method, .stray-stats, .stray-refs { --stray-ink:#393833; --stray-muted:#706C62; --stray-rule:#D9D5CA; --stray-clay:#996659; --stray-stone:#A49D90; color:var(--stray-ink); margin:2.4rem 0; }
+.stray-format-study .fig-label, .stray-table .fig-label, .stray-evidence .fig-label, .stray-chart .fig-label { font-size:.75rem; font-weight:400; color:var(--stray-muted); margin:0 0 .35rem; }
+.stray-format-study .fig-title, .stray-table .fig-title, .stray-evidence .fig-title, .stray-chart .fig-title { font-size:1.05rem; font-weight:400; line-height:1.45; margin:0 0 1.1rem; }
+.stray-format-study .stray-format-row { display:grid; grid-template-columns:minmax(90px, 23%) minmax(0,1fr); gap:1rem; padding:1rem 0; border-top:1px solid var(--stray-rule); align-items:baseline; }
+.stray-format-study .stray-format-row:last-child {border-bottom:1px solid var(--stray-rule);}
+.stray-format-name {font-size:.85rem; color:var(--stray-muted);}
+.stray-format-content {min-width:0; display:flex; flex-direction:column; gap:.35rem;}
+.stray-format-content code {font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:clamp(.8rem,2.5vw,1rem); background:transparent; padding:0; white-space:normal; overflow-wrap:anywhere; color:var(--stray-ink);}
+.stray-format-note {font-size:.82rem; color:var(--stray-muted); line-height:1.55;}
+.stray-extra-mark {color:var(--stray-clay); background:rgba(153,102,89,.12); border-radius:2px; padding:0 .12em;}
+.stray-table {overflow-x:auto;}
+.stray-table table {width:100%; border-collapse:collapse; font-size:.88rem; font-variant-numeric:tabular-nums; background:transparent; border:0; margin:0;}
+.stray-table table th,.stray-table table td {border:0; border-bottom:1px solid var(--stray-rule); background:transparent; padding:.7rem .55rem .7rem 0; vertical-align:top; line-height:1.5;}
+.stray-table table th {font-weight:400; color:var(--stray-muted); border-bottom:1px solid var(--stray-muted); text-align:left;}
+.stray-table table [style*="right"], .stray-table table [align="right"] {text-align:right; padding-left:.6rem; padding-right:0;}
+.stray-stats {display:grid; grid-template-columns:1fr 1fr; gap:2rem; padding:.4rem 0; background:transparent; border:0; box-shadow:none;}
+.stray-stats .stat {display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; background:none; border:0; padding:0; box-shadow:none;}
+.stray-stats .stat-num {font-size:clamp(3rem,7vw,4rem); line-height:1; font-weight:400; letter-spacing:-.06em; color:var(--stray-ink); font-variant-numeric:lining-nums tabular-nums;}
+.stray-stats .stat:first-child .stat-num {color:var(--stray-clay);}
+.stray-stats .stat-label {font-size:1rem; line-height:1.45;}
+.stray-stats .stat-sub {font-size:.78rem; color:var(--stray-muted); line-height:1.5;}
+.stray-evidence img {display:block; max-width:100%; height:auto; border-radius:8px; box-shadow:none;}
+.stray-chart svg {display:block; max-width:100%; height:auto; background:transparent;}
+.stray-chart .fig-sub,.stray-chart figcaption {font-size:.78rem; line-height:1.55; color:var(--stray-muted);}
+.stray-method .defs-title,.stray-refs .defs-title {font-size:1.15rem; font-weight:400; margin:0 0 1rem;}
+.stray-method .defs {display:grid; grid-template-columns:minmax(95px,23%) minmax(0,1fr); gap:.8rem 1.2rem; margin:0; font-size:.88rem; line-height:1.6;}
+.stray-method dt {font-weight:400; color:var(--stray-muted);}
+.stray-method dd {margin:0;}
+.stray-refs ol {list-style:none; padding:0; margin:0;}
+.stray-refs li {display:grid; grid-template-columns:2rem minmax(0,1fr); gap:.7rem; margin:0 0 1.2rem; font-size:.88rem;}
+.stray-refs .ref-num,.stray-refs .ref-src {font-size:.78rem; color:var(--stray-muted);}
+.stray-refs .ref-src {display:block; margin-top:.2rem;}
+.stray-refs .ref-title {color:var(--stray-ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;}
+@media(max-width:540px){.stray-format-study .stray-format-row,.stray-method .defs{grid-template-columns:1fr;gap:.35rem;}.stray-method dd{margin-bottom:.65rem;}.stray-stats{gap:1.1rem;}.stray-table table{min-width:315px;}.stray-table table th,.stray-table table td{font-size:.8rem;}}

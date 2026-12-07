@@ -1,0 +1,23 @@
+# Chart data for "The Stray Asterisk" post.
+# Exact values from the exported log (710 messages, active branch).
+# Bins are 100 messages; the last bin runs from 601 to 710.
+
+fig1:
+  labels: [0, 100, 200, 300, 400, 500, 600]
+  label_every: 1
+  ymax: 100
+  yticks: [0, 25, 50, 75, 100]
+  pad_right: 170
+  x_title: message number (start of each 100-message bin; the last bin runs to 710)
+  marks:
+    - { index: 2, label: "first error, message 278" }
+  series:
+    - name: Bold-line share of dialogue
+      color: "#A49D90"
+      values: [51.6, 50.2, 73.3, 84.4, 92.1, 94.0, 91.3]
+      end_label: "Bold lines: 91% of dialogue"
+    - name: Named lines broken
+      color: "#996659"
+      values: [0, 0, 4.3, 16.7, 43.5, 62.6, 34.5]
+      end_label: "Named lines broken: 35%"
+      peak_label: { index: 5, text: "63%" }
