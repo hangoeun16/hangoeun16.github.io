@@ -3,6 +3,8 @@ title: "The Stray Asterisk"
 deck: "Two Dialogue Formats, One Direction of Failure"
 description: "ChatGPT kept two dialogue formats in one long story. As the chat went on, the common format started to close the rare one. 310 broken lines, all in the same direction."
 date: 2026-12-07
+thumb: /assets/img/posts/stray-asterisk-thumb.png
+card_ratio: auto
 ---
 <link rel="stylesheet" href="{{ '/assets/css/stray-asterisk.css' | relative_url }}">
 
