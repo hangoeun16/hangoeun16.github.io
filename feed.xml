@@ -1,4 +1,357 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-11-27T04:19:48+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">Henry? Henzy?</title><link href="https://hangoeun16.github.io/blog/2026/henry-henzy/" rel="alternate" type="text/html" title="Henry? Henzy?" /><published>2026-11-25T00:00:00+00:00</published><updated>2026-11-25T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/henry-henzy</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/henry-henzy/"><![CDATA[<p>I have spent more than 1,000 hours in AI character roleplay over the past year, three or more hours a day, in mixed Korean and English. Last week I saw a failure I had never seen before. The model misspelled a character’s Korean name once, and the wrong spelling never went away. It spread until it outnumbered the correct one, and it came back after I corrected it. Meanwhile the same character’s English name stayed perfect. The model appeared to retain the character’s identity despite the naming error.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-07T20:27:20+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">The Stray Asterisk</title><link href="https://hangoeun16.github.io/blog/2026/the-stray-asterisk/" rel="alternate" type="text/html" title="The Stray Asterisk" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/the-stray-asterisk</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/the-stray-asterisk/"><![CDATA[<link rel="stylesheet" href="/assets/css/stray-asterisk.css" />
+
+<p>In my <a href="/blog/2026/henry-henzy/">last post</a>, a single misspelled name took root in a long story chat and kept coming back. This post is about a second error that feeds itself. This time it is not a name but a formatting mark, and this time I can see what tends to come right before it.</p>
+
+<p>Some lines of dialogue in a long story chat with ChatGPT end with a bare <code class="language-plaintext highlighter-rouge">**</code>. It looks like a rendering bug. It is not. The model writes two dialogue formats, and over time it starts to finish one with the other’s closing mark.</p>
+
+<p>This is an exploratory case study of one conversation. I exported it and counted every line of dialogue the model wrote.</p>
+
+<h2 id="what-happened">What happened</h2>
+
+<p>The raw text of a broken line looks like this:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**Partner C:** “We've been trying to get into their last three rounds.”**
+</code></pre></div></div>
+
+<p>That is three <code class="language-plaintext highlighter-rouge">**</code> marks. The first two pair up and bold the name. The third has no partner, so the renderer prints it as text. Under the CommonMark spec, that is the right call. The renderer does its job. The model wrote one mark too many.</p>
+
+<figure class="stray-evidence">
+  <p class="fig-label">Figure 01</p>
+  <p class="fig-title">Three named lines, each ending with a stray mark</p>
+  <img src="/assets/img/posts/stray-asterisk-1.jpg" alt="Three lines of dialogue. Each starts with a bold speaker name and ends with a visible double asterisk." />
+</figure>
+
+<p>The question is where the extra mark comes from. The model uses two formats for dialogue in this chat, and the broken line is a cross between them.</p>
+
+<div class="stray-format-study" role="group" aria-label="Two formats and the error">
+  <p class="fig-label">Table 01</p>
+  <p class="fig-title">Two formats and the error</p>
+  <div class="stray-format-row">
+    <div class="stray-format-name">Named line</div>
+    <div class="stray-format-content">
+      <code>**Name:** “line”</code>
+      <span class="stray-format-note">Name in bold, line in plain text</span>
+    </div>
+  </div>
+  <div class="stray-format-row">
+    <div class="stray-format-name">Bold line</div>
+    <div class="stray-format-content">
+      <code>**“line”**</code>
+      <span class="stray-format-note">Whole line in bold</span>
+    </div>
+  </div>
+  <div class="stray-format-row stray-format-error">
+    <div class="stray-format-name">Error</div>
+    <div class="stray-format-content">
+      <code>**Name:** “line”<span class="stray-extra-mark">**</span></code>
+      <span class="stray-format-note">Opens as a named line, closes as a bold line</span>
+    </div>
+  </div>
+</div>
+
+<p>Every broken line opens as a named line and closes with the bold line’s end mark.</p>
+
+<div class="tbl stray-table">
+  <p class="fig-label">Table 02</p>
+  <p class="fig-title">The conversation at a glance</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Measure</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Messages on the active branch</td>
+        <td>710 (355 mine, 355 the model’s)</td>
+      </tr>
+      <tr>
+        <td>Total text</td>
+        <td>about 1.14 million characters</td>
+      </tr>
+      <tr>
+        <td>Dialogue lines written by the model</td>
+        <td>about 10,200</td>
+      </tr>
+      <tr>
+        <td>First error</td>
+        <td>message 278, after about 164,000 characters</td>
+      </tr>
+      <tr>
+        <td>Errors in total</td>
+        <td>310, across 126 replies</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<div class="stray-method">
+<p class="defs-title">Method</p>
+<dl class="defs">
+  <dt>Branch</dt>
+  <dd>I exported this one conversation and kept only the branch I actually saw, following parent links from the last message back to the root. I kept my messages and the model's final replies, as raw Markdown.</dd>
+  <dt>Classification</dt>
+  <dd>Rule-based, with regular expressions, on the model's replies only. A named line starts with a bold label ending in a colon, then a quote. A bold line starts with <code>**</code> and an opening quote and ends with a closing quote and <code>**</code>. An error is a named line with a third <code>**</code> at the end. Two lines that held two quotes each were left out.</dd>
+  <dt>Previous line</dt>
+  <dd>The previous dialogue line in the same reply. Narration in between is skipped.</dd>
+  <dt>Error rate</dt>
+  <dd>Broken ÷ (correct + broken) named lines. Bold lines are left out of the denominator, since this error cannot happen in them.</dd>
+</dl>
+</div>
+
+<h2 id="the-error-only-runs-one-way">The error only runs one way</h2>
+
+<div class="stats stray-stats">
+  <div class="stat">
+    <span class="stat-num">310</span>
+    <span class="stat-label">Named lines closed as bold lines</span>
+    <span class="stat-sub">27.4% of 1,133 named lines</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Bold lines left unclosed</span>
+    <span class="stat-sub">out of about 9,070 bold lines</span>
+  </div>
+</div>
+
+<p>The model wrote about 9,070 bold lines and 823 correct named lines. If it were slipping at random, some bold lines would lose their closing mark. None did. The one candidate I found was a bold line with an emoji after the closing mark, which is correct. Every error goes from the rare format toward the common one.</p>
+
+<h2 id="errors-follow-bold-lines">Errors follow bold lines</h2>
+
+<div class="tbl stray-table">
+  <p class="fig-label">Table 03</p>
+  <p class="fig-title">Error rate by the previous dialogue line</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Previous dialogue line</th>
+        <th style="text-align: right">Next named line broken</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>None (first line in the reply)</td>
+        <td style="text-align: right">0.8% (1/133)</td>
+      </tr>
+      <tr>
+        <td>Named line</td>
+        <td style="text-align: right">3.7% (17/465)</td>
+      </tr>
+      <tr>
+        <td>Bold line</td>
+        <td style="text-align: right">46.5% (208/447)</td>
+      </tr>
+      <tr>
+        <td>Broken named line</td>
+        <td style="text-align: right">96.5% (83/86)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="tbl-cap">Two named lines followed a plain, unbolded quote (one of them broken). They are left out, so the table covers 309 of the 310 errors.</p>
+</div>
+
+<p>After a bold line, a named line is about 12 times more likely to break. Even one is enough. Setting aside lines that follow an error, the rate goes from 3.2% with no bold line right before, to 32.1% after one, and to 52.8% after three or more in a row.</p>
+
+<figure class="stray-evidence">
+  <p class="fig-label">Figure 02</p>
+  <p class="fig-title">A named line after a bold line, picking up its closing mark</p>
+  <img src="/assets/img/posts/stray-asterisk-2.jpg" alt="Dialogue in sequence: a named CEO line, two bold lines, a line of narration, then a named CEO line ending with a stray double asterisk." />
+</figure>
+
+<h2 id="the-bold-format-took-over-the-chat">The bold format took over the chat</h2>
+
+<p>Early on, the model used the two formats about equally. By the second half, nine in ten dialogue lines were bold lines. The errors rose with them.</p>
+
+<figure class="fig-chart stray-chart">
+  <p class="fig-label">Figure 03</p>
+  <p class="fig-title">As bold lines took over, named lines broke more often</p>
+  <p class="fig-sub">Share of dialogue in the bold format, and share of named lines broken, per 100 messages</p>
+  <svg class="chart" viewBox="0 0 680 340" role="img" aria-label="Line chart: the bold format&#39;s share of dialogue rises from 52% to 94% by message 600. The share of broken named lines stays at 0% through message 200, then rises to 63% in messages 501–600 and falls to 35% in messages 601–710.">
+  <line class="grid" x1="44" x2="510" y1="284.0" y2="284.0" />
+  <text class="tick" x="34" y="288.0" text-anchor="end">0%</text>
+  <line class="grid" x1="44" x2="510" y1="220.0" y2="220.0" />
+  <text class="tick" x="34" y="224.0" text-anchor="end">25%</text>
+  <line class="grid" x1="44" x2="510" y1="156.0" y2="156.0" />
+  <text class="tick" x="34" y="160.0" text-anchor="end">50%</text>
+  <line class="grid" x1="44" x2="510" y1="92.0" y2="92.0" />
+  <text class="tick" x="34" y="96.0" text-anchor="end">75%</text>
+  <line class="grid" x1="44" x2="510" y1="28.0" y2="28.0" />
+  <text class="tick" x="34" y="32.0" text-anchor="end">100%</text>
+  <text class="tick" x="44.0" y="306" text-anchor="middle">0</text>
+  <text class="tick" x="121.66666666666667" y="306" text-anchor="middle">100</text>
+  <text class="tick" x="199.33333333333334" y="306" text-anchor="middle">200</text>
+  <text class="tick" x="277.0" y="306" text-anchor="middle">300</text>
+  <text class="tick" x="354.6666666666667" y="306" text-anchor="middle">400</text>
+  <text class="tick" x="432.3333333333333" y="306" text-anchor="middle">500</text>
+  <text class="tick" x="510.0" y="306" text-anchor="middle">600</text>
+  <text class="note" x="277" y="334" text-anchor="middle">message number (start of each 100-message bin; the last bin runs to 710)</text>
+  <line class="mark" x1="199.33333333333334" x2="199.33333333333334" y1="46" y2="90.352" />
+  <text class="note" x="199.33333333333334" y="38" text-anchor="middle">first error, message 278</text>
+  <polyline class="series" points="44.0,151.904 121.66666666666667,155.488 199.33333333333334,96.352 277.0,67.936 354.6666666666667,48.224 432.3333333333333,43.36 510.0,50.272" style="stroke: #A49D90" />
+  <circle cx="44.0" cy="151.904" r="2.6" style="fill: #A49D90" />
+  <circle cx="121.66666666666667" cy="155.488" r="2.6" style="fill: #A49D90" />
+  <circle cx="199.33333333333334" cy="96.352" r="2.6" style="fill: #A49D90" />
+  <circle cx="277.0" cy="67.936" r="2.6" style="fill: #A49D90" />
+  <circle cx="354.6666666666667" cy="48.224" r="2.6" style="fill: #A49D90" />
+  <circle cx="432.3333333333333" cy="43.36" r="2.6" style="fill: #A49D90" />
+  <circle cx="510.0" cy="50.272" r="2.6" style="fill: #A49D90" />
+  <text class="end" x="520" y="54.272" style="fill: #A49D90">Bold lines: 91% of dialogue</text>
+  <polyline class="series" points="44.0,284.0 121.66666666666667,284.0 199.33333333333334,272.992 277.0,241.248 354.6666666666667,172.64 432.3333333333333,123.744 510.0,195.68" style="stroke: #996659" />
+  <circle cx="44.0" cy="284.0" r="2.6" style="fill: #996659" />
+  <circle cx="121.66666666666667" cy="284.0" r="2.6" style="fill: #996659" />
+  <circle cx="199.33333333333334" cy="272.992" r="2.6" style="fill: #996659" />
+  <circle cx="277.0" cy="241.248" r="2.6" style="fill: #996659" />
+  <circle cx="354.6666666666667" cy="172.64" r="2.6" style="fill: #996659" />
+  <circle cx="432.3333333333333" cy="123.744" r="2.6" style="fill: #996659" />
+  <circle cx="510.0" cy="195.68" r="2.6" style="fill: #996659" />
+  <text class="end" x="520" y="199.68" style="fill: #996659">Named lines broken: 35%</text>
+  <text class="end" x="432.3333333333333" y="113.744" text-anchor="middle" style="fill: #996659">63%</text>
+</svg>
+
+  <figcaption>Source: my exported ChatGPT log · 710 messages, grouped in 100-message bins</figcaption>
+</figure>
+
+<p>Since bold lines pile up late in the chat, the previous line and the position in the chat could be one effect seen twice. They are not. Each holds when the other is fixed.</p>
+
+<div class="tbl stray-table">
+  <p class="fig-label">Table 04</p>
+  <p class="fig-title">Previous line and position, side by side</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th> </th>
+        <th style="text-align: right">After a named line</th>
+        <th style="text-align: right">After a bold line</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Messages 1–399</td>
+        <td style="text-align: right">0%</td>
+        <td style="text-align: right">17.5%</td>
+      </tr>
+      <tr>
+        <td>Messages 400–710</td>
+        <td style="text-align: right">9.8%</td>
+        <td style="text-align: right">59.4%</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<h2 id="it-switches-on-mid-reply-then-mostly-stays">It switches on mid-reply, then mostly stays</h2>
+
+<p>Lines in one reply are not independent. If the model picked one style per reply, the 96.5% above might only mean “this reply is a broken one.” So I looked at replies one at a time.</p>
+
+<p>Of 240 replies with two or more named lines, 125 are all correct, 38 are all broken, and 77 are mixed. The error often starts partway through a reply. In 115 of the 126 replies with an error, the first error comes right after a bold line. Inside a reply, named lines switch from correct to broken 89 times and back only 28 times.</p>
+
+<div class="tbl stray-table">
+  <p class="fig-label">Table 05</p>
+  <p class="fig-title">When the error starts, and when it continues</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Previous named line</th>
+        <th>Bold line in between</th>
+        <th style="text-align: right">Next named line broken</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Correct</td>
+        <td>No</td>
+        <td style="text-align: right">3.7%</td>
+      </tr>
+      <tr>
+        <td>Correct</td>
+        <td>Yes</td>
+        <td style="text-align: right">36.9%</td>
+      </tr>
+      <tr>
+        <td>Broken</td>
+        <td>Yes</td>
+        <td style="text-align: right">77.5%</td>
+      </tr>
+      <tr>
+        <td>Broken</td>
+        <td>No</td>
+        <td style="text-align: right">96.5%</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>Errors tend to start after a bold line. Once one appears, the next named line usually breaks too, even when the bold-line condition is the same. The model can recover, but it usually does not.</p>
+
+<h2 id="short-lines-break-more-often">Short lines break more often</h2>
+
+<p>Broken named lines are shorter on average (33 characters of speech, against 43 for correct ones). Lines under 25 characters break 40.1% of the time, against 16–25% for longer ones. So “the model forgets the format partway through a long line” does not explain it. One caution: short replies like “Yes.” cluster in fast back-and-forth scenes, where bold lines are also dense. I read this as “length is not the cause,” not “short lines cause errors.”</p>
+
+<h2 id="same-shape-as-henzy-with-a-visible-precursor">Same shape as Henzy, with a visible precursor</h2>
+
+<p>The two cases share a shape. In both, the model gets something right for hundreds of messages, slips once, and the slip then feeds itself. Both errors leave the meaning intact. The character keeps his identity under the wrong spelling, and the line keeps its speaker under the wrong mark.</p>
+
+<p>The difference is what comes before. With Henzy I could not find anything that preceded the first slip. Here, 115 of 126 first errors follow a bold line. This is an association in one log, not proof of cause, but it is a pattern I can point to in the text.</p>
+
+<h2 id="where-this-sits">Where this sits</h2>
+
+<p>These are names for what the data shows, not claims about what happens inside the model.</p>
+
+<ul>
+  <li><strong>Format interference.</strong> The common format pulls the rare one toward itself. This looks like two biases Zhao et al. (2021) found in few-shot prompting: models lean toward the answer that appears most often in the prompt, and toward the one that appears last. Here, the bold format is both. <em>Where the analogy breaks:</em> they studied answer labels in short prompts, not formatting inside a model’s own long output.</li>
+  <li><strong>Error propagation.</strong> A broken line becomes a template. Xu et al. (2022) show that the more often a sentence repeats in context, the more likely a model is to repeat it again. Huang et al. (2026), cited in my last post, call errors that spread through a model’s own earlier replies context pollution. <em>Where it breaks:</em> Xu et al. study whole repeated sentences. Here only a two-character mark carries over, while the words of each line are new.</li>
+</ul>
+
+<p>The closest work on Markdown itself is LatentMD (Lee and Kang, 2026). Across 9 models, they find many outputs whose content is right but whose Markdown boundaries break, and they note these failures can look fine in lenient chat interfaces. This case is the visible version: a strict renderer shows the break to the reader. LatentMD tests code fences in single answers, so it says nothing about how such errors grow over a long chat.</p>
+
+<h2 id="why-it-matters">Why it matters</h2>
+
+<ul>
+  <li><strong>It is cheap to measure.</strong> Most long-chat failures, like character drift, need a person or a model to judge them. This one a script can count. A formatting error that only appears hundreds of messages in could serve as a simple probe for how consistency decays over a long conversation.</li>
+  <li><strong>The reader sees it.</strong> A stray <code class="language-plaintext highlighter-rouge">**</code> sits in the middle of a scene. In a story app, that breaks the page the user is reading.</li>
+  <li><strong>The pattern grows out of a style the model chose.</strong> No one asked for two formats. The model set up both, then could not keep them apart.</li>
+</ul>
+
+<h2 id="limits-and-what-im-testing-next">Limits, and what I’m testing next</h2>
+
+<p>This is one conversation, and the rates describe this chat, not ChatGPT in general. The classification is rule-based. Lines within a reply are not independent, so the numbers above are descriptive, not tests of significance.</p>
+
+<p>This chat mixes Korean narration with English dialogue, so the language switch is an obvious suspect. I have seen the same error in chats with Korean-only dialogue. Part II will run the same analysis on one of those, and test whether other models show the same pattern.</p>
+
+<section class="refs stray-refs">
+  <p class="defs-title">Sources</p>
+  <ol>
+    <li>
+      <span class="ref-num">01</span>
+      <span><a class="ref-title" href="https://arxiv.org/abs/2102.09690">Calibrate Before Use: Improving Few-Shot Performance of Language Models</a>
+      <span class="ref-src">Zhao, Wallace, Feng, Klein, Singh · ICML 2021</span></span>
+    </li>
+    <li>
+      <span class="ref-num">02</span>
+      <span><a class="ref-title" href="https://arxiv.org/abs/2206.02369">Learning to Break the Loop: Analyzing and Mitigating Repetitions for Neural Text Generation</a>
+      <span class="ref-src">Xu, Liu, Yan, Cai, Li, Li · NeurIPS 2022</span></span>
+    </li>
+    <li>
+      <span class="ref-num">03</span>
+      <span><a class="ref-title" href="https://arxiv.org/abs/2602.24287">Do LLMs Benefit From Their Own Words?</a>
+      <span class="ref-src">Huang, Choshen, Astudillo, Broderick, Andreas · arXiv, 2026</span></span>
+    </li>
+    <li>
+      <span class="ref-num">04</span>
+      <span><a class="ref-title" href="https://arxiv.org/abs/2609.06993">LatentMD: Benchmarking Markdown Boundary Failures in LLM-Generated Text</a>
+      <span class="ref-src">Lee, Kang · arXiv, 2026</span></span>
+    </li>
+  </ol>
+</section>]]></content><author><name>Summer (Goeun) Han</name></author><summary type="html"><![CDATA[ChatGPT kept two dialogue formats in one long story. As the chat went on, the common format started to close the rare one. 310 broken lines, all in the same direction.]]></summary></entry><entry><title type="html">Henry? Henzy?</title><link href="https://hangoeun16.github.io/blog/2026/henry-henzy/" rel="alternate" type="text/html" title="Henry? Henzy?" /><published>2026-11-25T00:00:00+00:00</published><updated>2026-11-25T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/henry-henzy</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/henry-henzy/"><![CDATA[<p>I have spent more than 1,000 hours in AI character roleplay over the past year, three or more hours a day, in mixed Korean and English. Last week I saw a failure I had never seen before. The model misspelled a character’s Korean name once, and the wrong spelling never went away. It spread until it outnumbered the correct one, and it came back after I corrected it. Meanwhile the same character’s English name stayed perfect. The model appeared to retain the character’s identity despite the naming error.</p>
 
 <p>Throughout this post, “Henzy” stands for the Korean misspelling 헨지 (hen-ji). The model never actually misspelled Henry in English.</p>
 
