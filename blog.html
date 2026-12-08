@@ -31,7 +31,6 @@ permalink: /blog/
     {%- endif %}
     <span class="wt">{{ p.title }}</span>
     {%- if line != "" %}<span class="wd">{{ line }}</span>{% endif %}
-    <span class="wdate">{{ p.date | date: "%B %Y" }}</span>
   </a>
   {%- endcapture -%}
   {%- assign side = forloop.index0 | modulo: 2 -%}
