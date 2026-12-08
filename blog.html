@@ -21,7 +21,7 @@ permalink: /blog/
   {%- assign k = forloop.index0 | modulo: 5 -%}
   {%- assign w = p.card_width | default: widths[k] -%}
   {%- assign r = p.card_ratio | default: ratios[k] -%}
-  {%- assign line = p.card_text | default: "" | strip -%}
+  {%- assign line = p.card_text | default: p.deck | default: p.subtitle | default: "" | strip -%}
   {%- capture card -%}
   <a class="wcard" href="{{ p.url | relative_url }}" style="--w: {{ w }}; --r: {{ r }}; order: {{ forloop.index }}">
     {%- if p.thumb %}
