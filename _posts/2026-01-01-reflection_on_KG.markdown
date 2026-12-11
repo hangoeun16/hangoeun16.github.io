@@ -58,7 +58,7 @@ This broadened the use of the graph and eventually led to this project.
 <figure>
   <p class="fig-label">Figure 03</p>
   <p class="fig-title">Knowledge graph visualisation</p>
-  <img src="/assets/img/posts/reflection/demo_visualisation.jpeg" alt="Knowledge graph showing Kim and Jim connected as spouses.">
+  <img src="/assets/img/posts/reflection/demo_visualisation.jpg" alt="Knowledge graph showing Kim and Jim connected as spouses.">
   <figcaption>When the user states that Kim and Jim are married, the system creates a graph where Kim and Jim are represented as nodes connected by an edge labelled 'spouse'.</figcaption>
 </figure>
 
