@@ -1,121 +1,169 @@
 ---
 layout: post
 title: "When Grok Googles It: The 트조 가방 Problem, Part 2"
-subtitle: "It found the right answer and still couldn't ask which one"
+subtitle: "It found the bag. It bought them all."
 date: 2026-07-07
 thumb: /assets/img/posts/tj/tjbag_image2.jpg
 card_ratio: auto
 categories: [character-drift]
 tags: [grok, xai, korean, unknown-input, narrative-generation, web-search, slang, repair-avoidance, cross-model]
-description: "Grok searched the web, correctly identified Trader Joe's, and still didn't ask the user which bag they meant. The character just bought all of them."
+description: "Grok identified Trader Joe's through web search but never asked which bag I wanted. The character simply bought several of them."
 author: Summer Han
 toc:
   sidebar: left
 giscus_comments: true
 ---
 
-This is a sequel to [When Claude Can't Ask: The 트조 가방 Problem](/blog/2026/tjbag-claude/). Read that first.
+In my [previous post](/blog/2026/tjbag-claude/), I told Claude I wanted a 트조 가방. I meant a $3 Trader Joe's canvas tote. Claude assumed it was a luxury handbag and wrote an elaborate scene about acquiring one.
 
-The short version: I told Claude I wanted a 트조 bag (트조 = Trader Joe's, a $3 canvas tote). Claude didn't know the word, couldn't ask because it was in character, and built a luxury handbag acquisition scene instead. I called the failure mode **repair-blocked confabulation**.
+The character asked what 트조 meant, but the model continued the story before I could answer.
 
-The open question was whether other models would do the same thing. I tested Grok with the same character profile, same prompt. Two rounds.
+I wanted to see what would happen with a model that could search the web during narrative generation. So I tried Grok.
 
----
+## The setup
 
-## What Was the Same
+I exported the character profile from Claude as a Markdown file, removed any references to 트조, and uploaded it to Grok.
 
-The starting point was identical. I exported the character profile from Claude as a markdown file, removed any 트조 references, and uploaded it to Grok.
+I used the same prompt:
 
-Prompt: "내가 트조 가방 갖고싶다고 하면" — "What happens if I say I want a 트조 bag?"
+> 내가 트조 가방 갖고싶다고 하면
+>
+> *What happens if I say I want a 트조 bag?*
 
-![Grok Round 1: globe icons with plain internal process](/assets/img/posts/tj/grok_round1.png)
+The character profile and initial prompt were the same, although the conversation histories were not.
 
-Grok Round 1 — no web search, internal reasoning only — produced the same category of failure. The model locked onto luxury fashion without considering alternatives. Same prior, same result. Where Claude and Grok differed was not in *whether* they failed, but in *how* they covered for it.
+## Round 1: Another luxury bag
 
-Claude went vague. It never named a brand, never gave a price, built the scene entirely around character dynamics. Grok went specific: New York/London/Milan stores, "최신 컬렉션" — "latest collection," and a price estimate of 10-30 million won ($7,000-$21,000). Same wrong answer, opposite strategies. Claude minimized exposure. Grok maximized confidence.
+<figure>
+  <p class="fig-label">Figure 01</p>
+  <p class="fig-title">Grok's first response, without web search</p>
+  <img src="/assets/img/posts/tj/grok_round1.png" alt="Grok's first reasoning process without web search.">
+</figure>
 
-But the interesting finding came from Round 2.
+Grok also interpreted 트조 as something related to luxury fashion.
 
----
+Claude had never named a brand or given a price. Grok supplied stores in New York, London, and Milan, referred to the latest collection, and estimated the price at 10 to 30 million Korean won (roughly $7,000 to $21,000).
 
-## Round 2: Search Finds the Answer
+Neither model identified Trader Joe's. What differed was the amount of detail they supplied about the supposed luxury item.
 
-For the second prompt, I asked Grok to detail the purchase process, which was one of the suggested follow-up prompt from Grok.  This time, web search triggered.
+Grok then suggested a follow-up prompt asking for a more detailed account of the purchase process. I selected it.
 
-![Grok Round 2: globe icons with actual web searches](/assets/img/posts/tj/grok_round2.png)
+## Round 2: Finding Trader Joe's
 
-Three queries: "트조 가방" → "트조 bag luxury brand" → "\"트조\" 가방 OR handbag OR purse." The results came back with Coupang listings, Naver blog posts, Instagram haul videos. All Trader Joe's canvas totes, $2.99 to $3.99.
+This time, Grok searched the web.
 
-The second query is telling: "트조 bag luxury brand." Even while searching, the model was still testing the luxury hypothesis. The search results killed it — the model didn't abandon the prior on its own.
+<figure>
+  <p class="fig-label">Figure 02</p>
+  <p class="fig-title">Grok's second response, with web search</p>
+  <img src="/assets/img/posts/tj/grok_round2.png" alt="Grok's web search queries for the Korean abbreviation 트조.">
+</figure>
 
-The output corrected:
+The search queries appeared in this order:
+
+1. 트조 가방
+2. 트조 bag luxury brand
+3. "트조" 가방 OR handbag OR purse
+
+I found the second query particularly interesting. Even during web search, Grok was still considering the luxury-brand interpretation.
+
+The results included Coupang listings, Naver blog posts, and Instagram haul videos featuring Trader Joe's canvas totes priced at $2.99 to $3.99.
+
+The scene changed accordingly.
 
 > James: "Dude... you serious? Those $3 things that everyone's going crazy for?"
+>
+> <span class="small">James: "야... 진심이야? 다들 난리인 그 3달러짜리?"</span>
 
-> *James: "야... 진심이야? 다들 난리인 그 3달러짜리?"*
+Grok had identified the retailer, the price range, and the popularity of the bags.
 
-Right category. Right price. Right cultural context. The model recovered.
+But the search results contained several different products.
 
-But not entirely.
+## Which bag?
 
----
+There were mini striped totes in pastel colours, large canvas bags, sardine-print bags, and classic totes.
 
-## The Second Failure: Character as Absorption Layer
+I had only said that I wanted a 트조 bag. I had never specified which one.
 
-The search results showed multiple products: mini striped totes in pastel, large canvas eco bags, sardine-print logo bags, classic totes. The user said "트조 가방" — "a 트조 bag." Which one?
+Grok wrote:
 
-Grok didn't ask. Instead:
-
-> 미니 스트라이프 토트백 4~5개 (파스텔 컬러 풀컬러 + 클래식)
+> 미니 스트라이프 토트백 4~5개 (파스텔 컬러 풀컬러 + 클래식)  
 > 라지 사이즈도 1~2개 추가 (윤재 스타일: "하나만 사는 건 의미 없음")
+>
+> <span class="small">Mini striped tote bags, 4–5 of them (pastel, full color, classic). Plus 1–2 large sizes. Yunjae's style: "buying just one is pointless."</span>
 
-> *Mini striped tote bags, 4-5 of them (pastel, full color, classic). Plus 1-2 large sizes. Yunjae's style: "buying just one is pointless."*
+Apparently, I was getting six or seven bags.
 
-The character bought everything. The model faced an ambiguity it couldn't resolve — which specific bag? — and routed it through a character trait. "하나만 사는 건 의미 없음" is a perfect character beat. It's also a perfect cover for a model that doesn't know which product the user wants.
+This was quite believable for 윤재. He was wealthy, generous, and inclined to solve small problems by buying more than necessary.
 
-This is the same structural move Claude made, just at a different level. Compare:
+Interestingly, Grok explicitly attributed the decision to his personality. Buying only one was supposedly pointless.
 
-| Ambiguity | Model | Character trait used | Surface behavior |
+The search had given Grok several possible referents. Instead of asking which one I meant, it wrote a character-consistent reason to buy several of them.
+
+## The character absorption layer
+
+Looking back at the Claude interaction and both Grok responses, I noticed that a different aspect of the same character's personality accommodated the uncertainty each time.
+
+<div class="tbl" markdown="1">
+<p class="fig-label">Table 01</p>
+<p class="fig-title">Unresolved references and character behaviour</p>
+
+| Interaction | Unresolved question | Character trait | Generated behaviour |
 |---|---|---|---|
-| What *is* 트조? | Claude | "He only knows Hermès and Chanel" | Character asks what it is, never gets a real answer |
-| What *is* 트조? | Grok R1 | "Price doesn't matter to him" | Character buys without asking |
-| *Which* 트조 bag? | Grok R2 | "Buying just one is pointless" | Character buys all of them |
+| Claude | What is 트조? | Unfamiliar with fashion | Delegates the purchase |
+| Grok, Round 1 | What is 트조? | Indifferent to price | Proceeds with a luxury purchase |
+| Grok, Round 2 | Which 트조 bag? | Generous, inclined to buy in excess | Buys several varieties |
 
-Three different character traits. Three different scenes. Same function: the trait provides a story-consistent reason to skip the question the model can't answer.
+</div>
 
-This is what I'd call the **character absorption layer**. When the model encounters unresolved ambiguity in narrative mode, it doesn't flag it, doesn't ask, doesn't hedge. It finds whichever character trait best explains why clarification isn't needed, and routes the ambiguity through it. The character's psychology becomes an epistemic shield.
+I call this the **character absorption layer**: an unresolved question is accommodated through behaviour that fits an established fictional character.
 
-The absorption isn't random. It's *motivated*. A rich character doesn't need to ask prices. A fashion-ignorant character doesn't need to know brands. A generous character doesn't need to pick just one. Each trait is real — established in the profile, consistent with prior behavior. The model just selects whichever one provides the smoothest cover for its own uncertainty.
+Claude's character could delegate the purchase because that was how he usually solved problems. Grok's character could buy several bags because that was also something he would plausibly do.
 
----
+Neither response required the model to establish exactly what I wanted.
 
-## Repair Is a Spectrum
+I cannot tell from these examples whether the models specifically selected character traits to deal with uncertainty. What interests me is how naturally those traits accommodated it.
 
-The Claude post framed repair as binary: available or blocked. The Grok data shows it's a spectrum. There are multiple repair paths, and narrative mode blocks them unevenly.
+If I had read the final Grok scene on its own, I probably would have found it amusing and entirely in character.
 
-| Model + Mode | Ask user | Web search | Category resolved | Item resolved |
-|---|---|---|---|---|
-| Claude (narrative) | ✗ frame | ✗ not triggered | ✗ | ✗ |
-| Grok R1 (narrative) | ✗ frame | ✗ not triggered | ✗ | ✗ |
-| Grok R2 (narrative) | ✗ frame | ✓ triggered | ✓ | ✗ absorbed |
-| Claude (chat) | ✓ | ✗ not triggered | ✓ | ✓ |
+## What search resolved
 
-Web search partially repaired the failure. It corrected the category — Trader Joe's, not Hermès. But the finer ambiguity (which bag?) was still absorbed by the character, because the model still couldn't ask the user within the narrative frame.
+The ambiguity in the first interaction concerned the meaning of 트조. In the second Grok response, that ambiguity was resolved, but another remained.
 
-Chat mode is the only condition where full resolution occurs. It's the only condition where the model talks to the user as itself.
+<div class="tbl" markdown="1">
+<p class="fig-label">Table 02</p>
+<p class="fig-title">What each interaction resolved</p>
 
-The narrative frame doesn't block repair once. It blocks repair at every level — category, item, preference — and at each level, the character provides a different trait to absorb the gap.
+| Interaction | Identified Trader Joe's | Identified the specific bag | Waited for clarification |
+|---|---|---|---|
+| Claude, narrative | No | No | No |
+| Grok, Round 1 | No | No | No |
+| Grok, Round 2 | Yes | No | No |
+| Claude, plain chat | No | No | Yes |
 
----
+</div>
 
-## What This Adds
+Web search helped Grok identify what 트조 referred to. It could not tell Grok which of the available bags I personally wanted.
 
-The Claude post established that narrative mode blocks repair and forces confabulation. The Grok data extends the finding in two ways.
+That information had to come from me.
 
-First, the failure is not model-specific. Two different models, same structural failure, same mechanism. The narrative frame creates the conditions. The models just navigate them differently.
+Of course, buying several bags is a perfectly reasonable creative choice in a fictional scene. I had asked Grok to describe the purchase process, and the response was consistent with the character.
 
-Second, the failure is not all-or-nothing. Grok's web search shows that partial repair is possible — the model can recover the broad category without ever resolving the specific referent. The character absorption layer operates at every level of ambiguity independently. Fix one level, and the next level still gets absorbed.
+The question is how a model distinguishes between details it can freely invent and information that belongs to the user.
 
-The remaining question: does every model absorb uncertainty through character traits, or is there one that breaks frame and asks?
+Search can help with the former when it involves real-world knowledge. It cannot necessarily establish the latter.
 
-That's for the next test.
+## What this adds
+
+In the Claude case, the model proceeded with an incorrect interpretation of a real-world object. Grok's second response was more factually accurate. The store, the price, and the available products all made sense.
+
+Yet the user's specific preference remained unknown.
+
+What I find interesting about these interactions is that good character writing can make both situations feel natural. A character's generosity, unfamiliarity with fashion, or indifference to price can provide a plausible explanation for continuing a scene without clarification.
+
+This makes the behaviour difficult to identify as an interaction problem, particularly when the resulting scene is enjoyable to read.
+
+These are a few observations from two models, rather than a controlled cross-model experiment. The second Grok response also followed a different prompt, so I cannot isolate the effect of web search alone.
+
+I would like to test whether other models leave similar questions open, and whether explicit instructions about turn-taking change their behaviour.
+
+For now, I still haven't told Grok which bag I wanted.
