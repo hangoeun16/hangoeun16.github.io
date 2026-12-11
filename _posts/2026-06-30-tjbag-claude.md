@@ -3,7 +3,8 @@ layout: post
 title: "When Claude Can't Ask: The 트조 가방 Problem"
 subtitle: "How narrative mode turns 'I don't know' into a $3 tote with a waitlist"
 date: 2026-06-30
-categories: [character-drift]
+thumb: /assets/img/posts/tj/tjbag_image.jpg
+card_ratio: auto
 tags: [claude, anthropic, korean, unknown-input, narrative-generation, extended-thinking, slang, repair-avoidance]
 description: "I told Claude I wanted a 트조 bag. It didn't know the word — but couldn't ask, because it was in character. What happened next reveals how narrative constraints turn comprehension failures into confident worldbuilding."
 author: Summer Han
