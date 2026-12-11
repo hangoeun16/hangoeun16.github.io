@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-11T20:47:04+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">The Stray Asterisk</title><link href="https://hangoeun16.github.io/blog/2026/the-stray-asterisk/" rel="alternate" type="text/html" title="The Stray Asterisk" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/the-stray-asterisk</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/the-stray-asterisk/"><![CDATA[<link rel="stylesheet" href="/assets/css/stray-asterisk.css" />
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-11T21:06:57+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">The Stray Asterisk</title><link href="https://hangoeun16.github.io/blog/2026/the-stray-asterisk/" rel="alternate" type="text/html" title="The Stray Asterisk" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/the-stray-asterisk</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/the-stray-asterisk/"><![CDATA[<link rel="stylesheet" href="/assets/css/stray-asterisk.css" />
 
 <p>In my <a href="/blog/2026/henry-henzy/">last post</a>, a single misspelled name took root in a long story chat and kept coming back. This post is about a second error that feeds itself. This time it is not a name but a formatting mark, and this time I can see what tends to come right before it.</p>
 
@@ -1321,17 +1321,26 @@ Japanese. The confusion is in rendering, not understanding.</p>
 
 <p>None of it was real. OpenAI never published any such update. ChatGPT made up a technical explanation for its own bug.</p>
 
-<p>One more data point for the observatory.</p>]]></content><author><name>Summer Han</name></author><category term="language-corruption" /><category term="chatgpt" /><category term="openai" /><category term="gpt-5" /><category term="korean" /><category term="japanese" /><category term="language-confusion" /><category term="kanji" /><summary type="html"><![CDATA[In fall 2025, my Korean ChatGPT conversations started leaking Japanese. Here are the patterns I found across 12 examples.]]></summary></entry><entry><title type="html">Reflection on GenAI Final Project — KinGraph Chatbot</title><link href="https://hangoeun16.github.io/blog/2026/reflection_on_KG/" rel="alternate" type="text/html" title="Reflection on GenAI Final Project — KinGraph Chatbot" /><published>2026-01-01T00:00:00+00:00</published><updated>2026-01-01T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/reflection_on_KG</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/reflection_on_KG/"><![CDATA[<h3 id="what-is-kingraph-chatbot">What is KinGraph Chatbot?</h3>
+<p>One more data point for the observatory.</p>]]></content><author><name>Summer Han</name></author><category term="language-corruption" /><category term="chatgpt" /><category term="openai" /><category term="gpt-5" /><category term="korean" /><category term="japanese" /><category term="language-confusion" /><category term="kanji" /><summary type="html"><![CDATA[In fall 2025, my Korean ChatGPT conversations started leaking Japanese. Here are the patterns I found across 12 examples.]]></summary></entry><entry><title type="html">Building KinGraph</title><link href="https://hangoeun16.github.io/blog/2026/reflection_on_KG/" rel="alternate" type="text/html" title="Building KinGraph" /><published>2026-01-01T00:00:00+00:00</published><updated>2026-01-01T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/reflection_on_KG</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/reflection_on_KG/"><![CDATA[<p><em>Originally written for my Generative AI final project in December 2025. This post documents the first version of KinGraph.</em></p>
+
+<h2 id="about-kingraph">About KinGraph</h2>
+
 <p>A chatbot that maintains family relationships and personal information through a knowledge graph structure.</p>
 
-<h3 id="why-kingraph-chatbot">Why KinGraph Chatbot?</h3>
-<p>I was motivated to make this program because one of my hobbies is storytelling ping-pong with ChatGPT, and one of its noticeable drawbacks is that GPT tends to forget the family relationships that are built through the chat.
-Initially, to resolve this issue, I thought about creating a chatbot that shows a family tree along with the chat UI, so that the user can check if the chatbot is accurately reflecting the family relationships.
-Since I thought a graph was the best way to represent a family tree and later transform it into a hierarchical structure, I started by using NetworkX.
-Then, while doing research about the combination of LLMs and graphs, I discovered the concept of knowledge graphs and realised that the graph I saved to draw the hierarchical family tree could also be used as external storage.
-This broadened the use of the graph and eventually led to this project.</p>
+<h2 id="motivation">Motivation</h2>
 
-<h3 id="what-does-kingraph-chatbot-do">What does KinGraph Chatbot do?</h3>
+<p>I started this project because one of my hobbies is storytelling ping-pong with ChatGPT, and one of its noticeable drawbacks is that GPT tends to forget the family relationships established throughout the conversation.</p>
+
+<p>Initially, to resolve this issue, I thought about creating a chatbot that shows a family tree along with the chat UI, so that the user can check if the chatbot is accurately reflecting the family relationships.</p>
+
+<p>Since I thought a graph was the best way to represent a family tree and later transform it into a hierarchical structure, I started by using NetworkX.</p>
+
+<p>Then, while doing research about the combination of LLMs and graphs, I discovered the concept of knowledge graphs and realised that the graph I saved to draw the hierarchical family tree could also be used as external storage.</p>
+
+<p>This broadened the use of the graph and eventually led to this project.</p>
+
+<h2 id="features">Features</h2>
+
 <ul>
   <li>Chat with GPT-4o (via LangChain) in a friendly conversational style</li>
   <li>Store family relationships in a knowledge graph (NetworkX)</li>
@@ -1341,98 +1350,153 @@ This broadened the use of the graph and eventually led to this project.</p>
   <li>Moderate using OpenAI’s Moderation API</li>
 </ul>
 
-<h3 id="demo">Demo</h3>
-<h4 id="main-interface">Main Interface</h4>
-<figure class="fig">
-  <img src="/assets/img/posts/reflection/main_page.jpeg" alt="" loading="lazy" />
+<h2 id="demo">Demo</h2>
+
+<figure>
+  <p class="fig-label">Figure 01</p>
+  <p class="fig-title">Main interface</p>
+  <img src="/assets/img/posts/reflection/main_page.jpeg" alt="KinGraph interface with chat area, graph visualisation button, and cache clear button." />
+  <figcaption>The chatbot interface showing the chat area, graph visualisation button (tree icon), and cache clear button (bin icon).</figcaption>
 </figure>
 
-<p><em>The chatbot interface showing the chat area, graph visualisation button (tree icon), and cache clear button (bin icon).</em></p>
-
-<h4 id="example-conversation">Example Conversation</h4>
-<figure class="fig">
-  <img src="/assets/img/posts/reflection/conv1.png" alt="" loading="lazy" />
+<figure>
+  <p class="fig-label">Figure 02</p>
+  <p class="fig-title">Example conversation</p>
+  <img src="/assets/img/posts/reflection/conv1.png" alt="An example conversation in KinGraph." />
+  <figcaption>The chatbot responds like a regular conversational assistant when the user provides input unrelated to family relationships.</figcaption>
 </figure>
 
-<p><em>The chatbot responds like a regular conversational assistant when the user provides input unrelated to family relationships.</em></p>
-
-<h4 id="knowledge-graph-visualisation">Knowledge Graph Visualisation</h4>
-<figure class="fig">
-  <img src="/assets/img/posts/reflection/demo_visualisation.jpeg" alt="" loading="lazy" />
+<figure>
+  <p class="fig-label">Figure 03</p>
+  <p class="fig-title">Knowledge graph visualisation</p>
+  <img src="/assets/img/posts/reflection/demo_visualisation.jpeg" alt="Knowledge graph showing Kim and Jim connected as spouses." />
+  <figcaption>When the user states that Kim and Jim are married, the system creates a graph where Kim and Jim are represented as nodes connected by an edge labelled 'spouse'.</figcaption>
 </figure>
 
-<p><em>When the user states that Kim and Jim are married, the system creates a graph where Kim and Jim are represented as nodes connected by an edge labelled ‘spouse’.</em></p>
-
-<h4 id="placeholder-naming">Placeholder Naming</h4>
-<figure class="fig">
-  <img src="/assets/img/posts/reflection/demo_placeholder.jpeg" alt="" loading="lazy" />
+<figure>
+  <p class="fig-label">Figure 04</p>
+  <p class="fig-title">Placeholder naming</p>
+  <img src="/assets/img/posts/reflection/demo_placeholder.jpeg" alt="An example of a placeholder node in KinGraph." />
+  <figcaption>When the user doesn't provide enough information (e.g., "my sister likes chocolate"), the programme creates a placeholder node that can be replaced later when the actual name is provided.</figcaption>
 </figure>
 
-<p><em>When the user doesn’t provide enough information (e.g., “my sister likes chocolate”), the programme creates a placeholder node that can be replaced later when the actual name is provided.</em></p>
-
-<h4 id="conflict-detection-in-action">Conflict Detection in Action</h4>
-<figure class="fig">
-  <img src="/assets/img/posts/reflection/demo_conflict_detection.jpeg" alt="" loading="lazy" />
+<figure>
+  <p class="fig-label">Figure 05</p>
+  <p class="fig-title">Conflict detection in action</p>
+  <img src="/assets/img/posts/reflection/demo_conflict_detection.jpeg" alt="An example of conflict detection concerning Kim's children." />
+  <figcaption>Initially, the user stated Kim has three children. When the user later says Kim has two children, the programme detects the conflicting information and flags it for clarification.</figcaption>
 </figure>
 
-<p><em>Initially, the user stated Kim has three children. When the user later says Kim has two children, the programme detects the conflicting information and flags it for clarification.</em></p>
+<h2 id="project-structure">Project structure</h2>
 
-<h3 id="structure">Structure</h3>
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>KinGraph_chatbot/
 ├── app.py - Flask web app hosting the web page
-├── chatbot.py - chatbot class 
-├── knowledge_graph.py - stores information from the chat in a graph 
+├── chatbot.py - chatbot class
+├── knowledge_graph.py - stores information from the chat in a graph
 ├── content_moderator.py - content safety checking
 ├── README.md - description of the programme
 └── templates/
     └── index.html - UI of the chatbot
 </code></pre></div></div>
 
-<h3 id="attempted-approaches-not-in-the-final-version">Attempted Approaches Not in the Final Version</h3>
+<h2 id="approaches-i-tried">Approaches I tried</h2>
 
-<ol>
-  <li>
-    <p><strong>Heavy prompt engineering for extraction and validation:</strong> I used multiple layers of prompt engineering to: detect if the user input should be flagged; check if the input involves family relationships that can be parsed into (person1, relationship, person2) triple format and return the triples if possible; check if the input includes relationships between entities but not family relationships, and if so, parse into (entity1, relationship, entity2) triple format; and if the input contains no relational information, extract attributes. Using all these prompts made the programme so heavy that even getting a response for “hi” took more than one minute. This taught me the importance of balancing thoroughness with efficiency.</p>
-  </li>
-  <li>
-    <p><strong>Semantic search with knowledge graph:</strong>
-When generating chat responses, I used semantic search alongside ChromaDB. While it generated accurate responses, there was an unresolved ChromaDB cache issue even with code that manually created collections. Additionally, storing information twice (in both the graph and ChromaDB) proved inefficient.</p>
-  </li>
-  <li><strong>Alternative UI layouts:</strong>
-I experimented with several UI configurations:
-    <ul>
-      <li>Multiple pages: First page for the chatbot, second page for the family tree. This proved inconvenient for users, as they had to move back and forth between pages.</li>
-      <li>Split view: Chat on the left, graph on the right. This juxtaposition was inefficient unless the graph automatically updated with each user input, which would be computationally expensive.</li>
-    </ul>
+<h3 id="heavy-prompt-engineering-for-extraction-and-validation">Heavy prompt engineering for extraction and validation</h3>
 
-    <p>I realised that if I wanted an updated graph presented to the user, it would be better to let them choose when to view it. This led to the final design: a button to display the graph on demand rather than showing it by default.</p>
-  </li>
-  <li>
-    <p><strong>Creating a hierarchical family tree:</strong>
-I attempted several approaches to create a hierarchical family tree:</p>
+<p>I used multiple layers of prompt engineering to: detect if the user input should be flagged; check if the input involves family relationships that can be parsed into (person1, relationship, person2) triple format and return the triples if possible; check if the input includes relationships between entities but not family relationships, and if so, parse into (entity1, relationship, entity2) triple format; and if the input contains no relational information, extract attributes.</p>
 
-    <ul>
-      <li>Open-source Python visualisation packages: Most packages couldn’t graph top-down hierarchical family trees. One package that supported vertical hierarchical trees required a specific txt file format as input. Reformatting all the graph information to match this format was difficult enough, but dealing with placeholders added another layer of complexity: whilst my programme only creates placeholders when mentioned by the user, this package required complete generational information (for instance, all people who have a parent must have both a father and mother).</li>
-      <li>Generation attribute approach: I tried assigning a “generation” attribute where the first person added to the graph would have generation 0, and all following nodes would have their generation calculated based on their relationship to the first person. However, several issues arose: the first person might not actually have family whilst the rest do; it placed aunts/uncles and parents in the same generation, requiring additional processing; there could be multiple distinct families in the chat; and distinct families could later merge. Manually hardcoding these edge cases proved too difficult.</li>
-      <li>LLM-generated hierarchical formatting: I attempted to have the chatbot generate a hierarchical family tree by reformatting its response when users asked “can you give me a family tree of [person’s name]?” However, proper reformatting required extensive background information, which would need complex prompting.</li>
-    </ul>
+<p>Using all these prompts made the programme so slow that even getting a response for “hi” took more than one minute. This taught me the importance of balancing thoroughness with efficiency.</p>
 
-    <p>Given these challenges, I opted for a non-hierarchical family tree for this project, essentially a relationship graph rather than a traditional hierarchical tree. This remains a key area for future development.</p>
-  </li>
-</ol>
+<h3 id="semantic-search-with-knowledge-graphs">Semantic search with knowledge graphs</h3>
 
-<h3 id="remaining-issues">Remaining Issues</h3>
+<p>When generating chat responses, I used semantic search alongside ChromaDB. While it generated accurate responses, there was an unresolved ChromaDB cache issue even with code that manually created collections. Additionally, storing information twice (in both the graph and ChromaDB) proved inefficient.</p>
+
+<h3 id="alternative-ui-layouts">Alternative UI layouts</h3>
+
+<p>I experimented with several UI configurations:</p>
+
 <ul>
-  <li>Random shutdown issue: When a session has been open for more than 7 to 8 minutes, the programme partially breaks (it appears as though pixels are broken at the edge of the chat UI) and performance decreases. While this could be a problem with my laptop or some other aspect of the code construction, I plan to investigate further.</li>
-  <li>Placeholder and conflict detection issue: While it works most of the time, the placeholder sometimes fails when used alongside conflict detection. Since this occurs randomly, I would like to investigate further to pinpoint the specific condition where the error occurs.</li>
+  <li>Multiple pages: First page for the chatbot, second page for the family tree. This proved inconvenient for users, as they had to move back and forth between pages.</li>
+  <li>Split view: Chat on the left, graph on the right. This juxtaposition was inefficient unless the graph automatically updated with each user input, which would be computationally expensive.</li>
 </ul>
 
-<h3 id="future-plan">Future Plan</h3>
+<p>I realised that if I wanted an updated graph presented to the user, it would be better to let them choose when to view it. This led to the final design: a button to display the graph on demand rather than showing it by default.</p>
+
+<h3 id="creating-a-hierarchical-family-tree">Creating a hierarchical family tree</h3>
+
+<p>I attempted several approaches to create a hierarchical family tree:</p>
+
 <ul>
-  <li>Identifying efficient prompt size: While I didn’t want to hardcode all possible family relationships and attributes, I also wanted to avoid long prompts due to computational cost and speed concerns. My initial approach to response generation was to use NER to identify relevant nodes whenever a user asked a question, then examine the edges. By gathering relevant nodes and edges to create context, the chatbot would generate a response. However, this approach didn’t work well: both accuracy and computational efficiency were poor. Balancing prompt length while effectively utilising the graph’s structure will be my next goal.</li>
-  <li>Visualising nodes and edges used for chat responses: This idea stemmed from the arXiv paper “Agentigraph: An interactive knowledge graph platform for LLM-based chatbots utilising private data.” While using a graph helps generate responses, creating an interactive visualisation provides users with more information and credibility. Based on this idea, I thought that displaying the edges and nodes used to generate each chat response alongside the response itself could add credibility to the answer and make users more engaged.</li>
-  <li>Creating a hierarchical family tree: While all my previous attempts have failed, I still want to resolve this issue. My current plan is to train a model by providing examples of hierarchical family trees and their corresponding family relations, then apply that separate programme to this project.</li>
-</ul>]]></content><author><name>Summer Han</name></author><category term="general" /><category term="project" /><category term="GraphRAG" /><category term="chatbot" /><summary type="html"><![CDATA[A technical reflection on building KinGraph, an LLM-powered knowledge graph chatbot — design decisions, attempted approaches, and lessons learned.]]></summary></entry><entry><title type="html">not yet</title><link href="https://hangoeun16.github.io/blog/2025/not-yet/" rel="alternate" type="text/html" title="not yet" /><published>2025-12-26T00:00:00+00:00</published><updated>2025-12-26T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2025/not-yet</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2025/not-yet/"><![CDATA[<h1 id="short-notes-about-the-codes-that-i-forgot">short notes about the codes that i forgot</h1>
+  <li><strong>Open-source Python visualisation packages:</strong> Most packages couldn’t graph top-down hierarchical family trees. One package that supported vertical hierarchical trees required a specific txt file format as input. Reformatting all the graph information to match this format was difficult enough, but dealing with placeholders added another layer of complexity: whilst my programme only creates placeholders when mentioned by the user, this package required complete generational information (for instance, all people who have a parent must have both a father and mother).</li>
+  <li><strong>Generation attribute approach:</strong> I tried assigning a “generation” attribute where the first person added to the graph would have generation 0, and all following nodes would have their generation calculated based on their relationship to the first person. However, several issues arose: the first person might not actually have family whilst the rest do; it placed aunts/uncles and parents in the same generation, requiring additional processing; there could be multiple distinct families in the chat; and distinct families could later merge. Manually hardcoding these edge cases proved too difficult.</li>
+  <li><strong>LLM-generated hierarchical formatting:</strong> I attempted to have the chatbot generate a hierarchical family tree by reformatting its response when users asked “can you give me a family tree of [person’s name]?” However, proper reformatting required extensive background information, which would need complex prompting.</li>
+</ul>
+
+<p>Given these challenges, I opted for a non-hierarchical family tree for this project, essentially a relationship graph rather than a traditional hierarchical tree. This remains a key area for future development.</p>
+
+<h2 id="remaining-issues">Remaining issues</h2>
+
+<ul>
+  <li><strong>Random shutdown issue:</strong> When a session has been open for more than 7 to 8 minutes, the programme partially breaks (it appears as though pixels are broken at the edge of the chat UI) and performance decreases. While this could be a problem with my laptop or some other aspect of the code construction, I plan to investigate further.</li>
+  <li><strong>Placeholder and conflict detection issue:</strong> While it works most of the time, the placeholder sometimes fails when used alongside conflict detection. Since this occurs intermittently, I would like to investigate further to pinpoint the specific condition where the error occurs.</li>
+</ul>
+
+<h2 id="future-plans">Future plans</h2>
+
+<p><em>Plans at the time of writing.</em></p>
+
+<ul>
+  <li><strong>Finding an efficient prompt size:</strong> While I didn’t want to hardcode all possible family relationships and attributes, I also wanted to avoid long prompts due to computational cost and speed concerns. My initial approach to response generation was to use NER to identify relevant nodes whenever a user asked a question, then examine the edges. By gathering relevant nodes and edges to create context, the chatbot would generate a response. However, this approach didn’t work well: both accuracy and computational efficiency were poor. Balancing prompt length while effectively utilising the graph’s structure will be my next goal.</li>
+  <li><strong>Visualising nodes and edges used for chat responses:</strong> This idea stemmed from the arXiv paper “<a href="https://arxiv.org/abs/2410.11531">AGENTiGraph: An Interactive Knowledge Graph Platform for LLM-based Chatbots Utilizing Private Data</a>.” While using a graph helps generate responses, creating an interactive visualisation provides users with more information and credibility. Based on this idea, I thought that displaying the edges and nodes used to generate each chat response alongside the response itself could add credibility to the answer and make users more engaged.</li>
+  <li><strong>Creating a hierarchical family tree:</strong> While all my previous attempts have failed, I still want to resolve this issue. My current plan is to train a model by providing examples of hierarchical family trees and their corresponding family relations, then apply that separate programme to this project.</li>
+</ul>
+
+<h2 id="references">References</h2>
+
+<p>Materials I consulted while building KinGraph. The list is not exhaustive and is grouped by source type rather than order of use.</p>
+
+<h3 id="research-papers">Research papers</h3>
+
+<ul>
+  <li><a href="https://arxiv.org/abs/2410.11531">AGENTiGraph: An Interactive Knowledge Graph Platform for LLM-based Chatbots Utilizing Private Data</a><br />
+<span class="small">Zhao et al. · 2024</span></li>
+  <li><a href="https://arxiv.org/abs/2201.09680">Relational Memory Augmented Language Models</a><br />
+<span class="small">Liu, Yogatama, and Blunsom · 2022</span></li>
+</ul>
+
+<h3 id="technical-documentation">Technical documentation</h3>
+
+<ul>
+  <li><a href="https://networkx.org/documentation/stable/reference/classes/graph.html#networkx.Graph">NetworkX · Graph</a></li>
+  <li><a href="https://docs.langchain.com/oss/python/langchain/models">LangChain · Models</a></li>
+  <li><a href="https://docs.langchain.com/oss/python/langchain/streaming">LangChain · Streaming</a></li>
+  <li><a href="https://platform.openai.com/docs/guides/moderation">OpenAI · Moderation</a></li>
+  <li><a href="https://www.parlant.io/docs/production/custom-frontend/">Parlant · Custom frontend</a></li>
+</ul>
+
+<h3 id="open-source-projects--code-examples">Open-source projects &amp; code examples</h3>
+
+<ul>
+  <li><a href="https://github.com/SinketsuZao/AGENTiGraph/tree/main">AGENTiGraph</a></li>
+  <li><a href="https://github.com/RManLuo/gfm-rag">GFM-RAG</a></li>
+  <li><a href="https://github.com/HKUST-KnowComp/AutoSchemaKG/tree/main">AutoSchemaKG</a></li>
+  <li><a href="https://github.com/asarm/graph_chatbot">Graph Chatbot</a></li>
+  <li><a href="https://gist.github.com/jvelezmagic/f3653cc2ddab1c91e86751c8b423a1b6">jvelezmagic · GitHub Gist</a></li>
+  <li><a href="https://github.com/dmitrizzle/chat-bubble">Chat Bubble</a></li>
+  <li><a href="https://github.com/Emmyme/cute-notes">Cute Notes</a></li>
+  <li><a href="https://github.com/tamara-glazer/med-image-classifier">Medical Image Classifier</a></li>
+</ul>
+
+<h3 id="tutorials--notes">Tutorials &amp; notes</h3>
+
+<ul>
+  <li><a href="https://python-adv-web-apps.readthedocs.io/en/latest/flask.html">Flask introduction</a></li>
+  <li><a href="https://python-adv-web-apps.readthedocs.io/en/latest/flask3.html">Flask templates</a></li>
+  <li><a href="https://www.geeksforgeeks.org/python/flask-app-routing/">Flask app routing</a></li>
+  <li><a href="https://medium.com/preprintblog/how-to-solve-port-5000-is-in-use-by-another-program-when-debug-python-flask-code-e1733314a77e">Resolving the Flask port 5000 conflict</a></li>
+  <li><a href="https://blog1.neuralengineer.org/llm-moderation-classifer-openai-moderation-api-fdb124c4536a">LLM moderation classifier with the OpenAI Moderation API</a></li>
+  <li><a href="https://blog.naver.com/hyunniy/223150373150">Naver blog · hyunniy</a></li>
+</ul>]]></content><author><name>Summer Han</name></author><category term="general" /><category term="project" /><category term="GraphRAG" /><category term="chatbot" /><summary type="html"><![CDATA[A technical reflection on building the first version of KinGraph, an LLM-powered knowledge graph chatbot, including design decisions, attempted approaches, and lessons learned.]]></summary></entry><entry><title type="html">not yet</title><link href="https://hangoeun16.github.io/blog/2025/not-yet/" rel="alternate" type="text/html" title="not yet" /><published>2025-12-26T00:00:00+00:00</published><updated>2025-12-26T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2025/not-yet</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2025/not-yet/"><![CDATA[<h1 id="short-notes-about-the-codes-that-i-forgot">short notes about the codes that i forgot</h1>
 <ol>
   <li>Visualisation of Label</li>
 </ol>
