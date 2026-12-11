@@ -25,7 +25,7 @@
       text: Built machine learning workflows for organoid quality control, integrating computer vision, temporal modeling, and an 18-step multimodal data pipeline. Traced 3 root causes of replication gaps across 4 inherited models and refined evaluation and classification thresholds.
     - date: Winter 2026
       title: UChicago Booth Healthcare Analytics Lab × UChicago Medicine
-      sub: Student Consultant · Visualization lead · Academic project
+      sub: Student Consultant · Academic project
       text: Analysed and queried 250+ GB of Epic EHR data, co-developed the methodology and metrics for selecting approximately 30 representative oncologists, and implemented the selection logic in SQL. Built scenario datasets for a Gurobi MILP capacity model and presented recommendations to clinical and executive leadership.
     - date: Fall 2025
       title: University of Chicago Department of Computer Science
