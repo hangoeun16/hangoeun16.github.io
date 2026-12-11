@@ -65,23 +65,18 @@
     - I began writing fiction in Korean narrative communities in high school, serializing stories under a pseudonym and building a readership of over 3,000 subscribers. My writing explored romance, coming of age, and character-driven narratives, including fiction set in the Harry Potter universe.
     - In college, I continued writing and ran an independent storytelling account that grew to over 3,000 followers. Both remain under pseudonyms.
 
-- section: Recognition
+- section: Honors & Awards
+  style: toolkit
   items:
-    - date: "2026"
-      title: Schmidt AI in Science Hackathon — First Place
-      sub: University of Chicago Data Science Institute
-    - date: "2026"
-      title: Abridge × Anthropic × Lightspeed Healthcare AI Hackathon — Selected
-      sub: Selected 199 participants from 768 applicants
-    - date: "2026"
-      title: Writing with AI — Second Place
-      sub: University of Chicago · Gunmandu Party
-    - date: "2024 – 2026"
-      title: Harris Merit Scholarship
-      sub: University of Chicago Harris School · $35,000 per year
-    - date: "2024"
-      title: Phi Beta Kappa
-      sub: Grinnell College
+    - label: Competitions
+      value: >-
+        First Place, Schmidt AI in Science Hackathon (2026)<br>
+        Second Place, UChicago Writing with AI (2026)
+
+    - label: Academic distinctions
+      value: >-
+        Phi Beta Kappa, Grinnell College (2024)<br>
+        Harris Merit Scholarship, $35,000 per year (2024–2026)
 
 - section: Toolkit
   style: toolkit
