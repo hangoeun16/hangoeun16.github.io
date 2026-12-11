@@ -7,7 +7,7 @@
     - date: "2024 – 2026"
       title: University of Chicago
       sub: M.S. Computational Analysis & Public Policy, with Honors
-      text: GPA 3.89/4.00 · Computer Science GPA 4.00/4.00
+      text: GPA 3.89/4.00 · Computer Science GPA 4.00/4.00 · Harris Merit Scholarship ($35,000/yr)
     - date: "2019 – 2024"
       title: Grinnell College
       sub: B.A. Mathematics, Statistics concentration
@@ -15,30 +15,50 @@
 
 - section: Experience
   items:
-    - date: Summer 2026
-      title: Promega × Data Science Institute
-      sub: Applied machine learning · Industry collaboration
-      text: Built machine learning workflows for organoid quality control, integrating computer vision, temporal modeling, and an 18-step data processing pipeline. Investigated label inversion and refined model evaluation and classification thresholds.
+    - date: Nov 2026 – Present
+      title: American Technology Initiative
+      sub: AI Development Engineer
+      text: Built an automated evaluation harness for an LLM vendor-research assistant (FastAPI, SearXNG, Ollama/Qwen3), validating that numbered citations cut suspect claims from 38% to 24%. Engineered a Redis-backed search cache cutting search latency from 0.89s to 0.01s.
+    - date: Spring 2026
+      title: UChicago Data Science Clinic × Promega Corporation
+      sub: Student Data Scientist · Academic project
+      text: Built machine learning workflows for organoid quality control, integrating computer vision, temporal modeling, and an 18-step multimodal data pipeline. Traced 3 root causes of replication gaps across 4 inherited models and refined evaluation and classification thresholds.
     - date: Winter 2026
-      title: University of Chicago Medicine
-      sub: Healthcare Analytics Lab · Visualization lead
-      text: Led visualization for oncology patient care pathways, analyzing clinical encounters, referrals, and scheduling across nine relational tables.
+      title: UChicago Booth Healthcare Analytics Lab × UChicago Medicine
+      sub: Student Consultant · Visualization lead · Academic project
+      text: Led visualization for oncology care pathways from 250+ GB of Epic EHR data, writing SQL to select ~30 representative oncologists and building scenario datasets for a Gurobi MILP capacity model. Presented recommendations to clinical and executive leadership.
     - date: Fall 2025
       title: University of Chicago
       sub: Teaching Assistant · Python Programming
       text: Supported students learning Python and computational problem-solving.
+    - date: Summer 2025
+      title: UChicago Data Science Institute (Schmidt Family Foundation Partners)
+      sub: Research Tutor & Programme Assistant
+      text: Mentored 25+ students across 5 concurrent NLP and LLM projects, including a multilingual RAG chatbot over 183 regulatory PDFs in 9 languages. Benchmarked 25 model configurations on SEC 8-K filings against a 1,000+ row blind test set, exposing a failure mode in-sample scores missed.
 
 - section: Selected projects
   items:
+    - date: Summer 2026
+      title: Clinical Graph-JEPA
+      url: https://arxiv.org/html/2608.22583
+      sub: Chicago Booth 2026 Workshop on World Models · Accepted paper, co-author
+      text: Built the evaluation harness (RAGAS LLM-as-judge, 16 metrics from 6 papers) for predictive patient-state knowledge graphs, achieving a 31% relative MRR gain.
+    - date: Summer 2026
+      title: Sure for Sure — LLM Medication Reconciliation System
+      sub: Abridge × Anthropic × Lightspeed Healthcare AI Hackathon · 1 of 199 selected from 768
+      text: Built an evidence-grounded medication reconciliation system with FHIR-linked claims and a human-review interface.
+    - date: Spring 2026
+      title: Clinical Knowledge-Graph Extraction — 1st Place
+      url: https://datascience.uchicago.edu/news/2026-ai-science-hackathon-tackles-real-world-scientific-challenges-using-ai/
+      sub: Schmidt AI in Science Hackathon, University of Chicago
+      text: Co-built the winning 13-agent pipeline and led a parallel LLM evaluation track across 6 LLMs via OpenRouter, improving the composite score by 39% over baseline.
+    - date: Spring 2026
+      title: Gunmandu Party — AI Reader Simulator for Web Novelists
+      url: https://github.com/hangoeun16/gunmanduparty
+      text: Designed and built multi-persona AI readers for fiction writers, grounded in 804 Korean reader comments, raising cross-work similarity from 0.771 to 0.862. Awarded second place at the University of Chicago’s Writing with AI poster competition.
     - date: "2025 – 2026"
       title: KinGraph
       text: A conversational AI system built around temporal knowledge graphs to represent fictional characters, relationships, and narrative events. The system uses persistent entity identities and relationship histories to support long-running conversations.
-    - date: Spring 2026
-      title: Gunmandu Party
-      text: Designed and built multi-persona AI readers for fiction writers, grounded in 804 Korean reader comments. Awarded second place at the University of Chicago’s Writing with AI poster competition.
-    - date: Summer 2026
-      title: Sure for Sure
-      text: Built an evidence-grounded medication reconciliation system with FHIR-linked claims and a human-review interface.
 
 - section: Creative practice
   style: prose
@@ -49,9 +69,18 @@
 - section: Recognition
   items:
     - date: "2026"
+      title: Schmidt AI in Science Hackathon — First Place
+      sub: University of Chicago Data Science Institute
+    - date: "2026"
+      title: Abridge × Anthropic × Lightspeed Healthcare AI Hackathon — Selected
+      sub: 1 of 199 participants from 768 applicants
+    - date: "2026"
       title: Writing with AI — Second Place
       sub: University of Chicago · Gunmandu Party
-    - date: ""
+    - date: "2024 – 2026"
+      title: Harris Merit Scholarship
+      sub: University of Chicago Harris School · $35,000 per year
+    - date: "2024"
       title: Phi Beta Kappa
       sub: Grinnell College
 
@@ -66,3 +95,4 @@
       value: AWS Certified AI Practitioner
     - label: Spoken languages
       value: Korean, English, Japanese (JLPT N2)
+
