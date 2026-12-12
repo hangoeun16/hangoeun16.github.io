@@ -1,0 +1,27 @@
+/* Engagement essays: local additions to the editorial styles. */
+.prose figure:has(.engagement-widget), .prose figure:has(.engagement-figure), .prose figure:has(img[src*="/posts/engagement/"]) {margin:44px 0;}
+.prose figure:has(img[src*="/posts/engagement/"]) img {margin:16px 0 0; max-width:100%; height:auto;}
+.engagement-widget,.engagement-figure {--eng-clay:#996659;--eng-stone:#A49D90;--eng-track:#E6E2D6; margin:18px 0 0;}
+.eng-sampler {padding:20px 0 12px; border-block:1px solid var(--line); text-align:center;}
+.eng-counts {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 8px;margin:14px 0 20px;}
+.eng-count {display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;}
+.eng-glyph {font-size:22px;color:var(--muted);line-height:1.2;}
+.eng-value {font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;font-size:clamp(12px,2.6vw,18px);line-height:1.5;}
+.eng-hit {color:var(--eng-clay);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;}
+.prose .eng-result {margin:8px 0 12px;min-height:1.75em;font-size:16px;}
+.eng-button,.eng-tab {font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:5px;min-height:44px;padding:7px 16px;cursor:pointer;}
+.eng-button:hover,.eng-tab:hover {background:var(--tint);}
+.eng-button:focus-visible,.eng-tab:focus-visible {outline:2px solid var(--eng-clay);outline-offset:3px;}
+.eng-tabs {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:22px;}
+.eng-tab[aria-pressed="true"] {border-color:var(--ink);}
+.prose .eng-note {font-size:12px;color:var(--muted);margin:12px 0 0;}
+.eng-chart {display:block;width:100%;height:auto;overflow:visible;font-family:var(--font);font-variant-numeric:tabular-nums;}
+.eng-chart .eng-tick {font-size:12px;fill:var(--muted);}
+.eng-chart .eng-label {font-size:13px;fill:var(--ink);}
+.eng-chart .eng-rule {stroke:var(--line);stroke-width:1;}
+.eng-chart .eng-clay {fill:var(--eng-clay);}
+.eng-chart .eng-stone {fill:var(--eng-stone);}
+.eng-chart .eng-outline {fill:none;stroke:var(--ink);stroke-width:1;}
+.eng-chart .eng-track {fill:var(--eng-track);}
+.eng-chart .eng-interval {stroke:var(--ink);stroke-width:1.5;}
+@media(max-width:540px){.eng-counts{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 3px;}.eng-value{font-size:11px;}.engagement-figure{overflow-x:auto;}.eng-chart{min-width:440px;}.eng-tab{padding:5px 10px;}.prose figure:has(.engagement-widget),.prose figure:has(.engagement-figure),.prose figure:has(img[src*="/posts/engagement/"]){margin-inline:0;}}
