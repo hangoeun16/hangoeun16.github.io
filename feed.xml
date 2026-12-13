@@ -1,4 +1,598 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-12T08:32:46+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">The Curious Case of 827</title><link href="https://hangoeun16.github.io/blog/2026/the-curious-case-of-827/" rel="alternate" type="text/html" title="The Curious Case of 827" /><published>2026-12-11T00:00:00+00:00</published><updated>2026-12-11T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/the-curious-case-of-827</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/the-curious-case-of-827/"><![CDATA[<link rel="stylesheet" href="/assets/css/engagement.css" />
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-13T00:42:00+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">Numbers Have Neighbours</title><link href="https://hangoeun16.github.io/blog/2026/numbers-have-neighbours/" rel="alternate" type="text/html" title="Numbers Have Neighbours" /><published>2026-12-12T00:00:00+00:00</published><updated>2026-12-12T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/numbers-have-neighbours</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/numbers-have-neighbours/"><![CDATA[<link rel="stylesheet" href="/assets/css/engagement.css" />
+
+<link rel="stylesheet" href="/assets/css/engagement-part2.css" />
+
+<script defer="" src="/assets/js/engagement-part2.js"></script>
+
+<p>In <a href="/blog/2026/the-curious-case-of-827/">The Curious Case of 827</a>, I looked at the numbers ChatGPT generates when I ask for social media reactions within my stories. Nearly half of the eligible integer engagement counts in one conversation ended in 827. Another conversation had its own repertoire of abbreviated upvotes.</p>
+
+<p>One thing I had not looked at was where those numbers appeared. A frequency table would look exactly the same if I rearranged every count in the conversation. If ChatGPT wrote 4,827 in one reply, was I more likely to see another 4,827 soon afterwards than much later?</p>
+
+<h2 id="how-close-is-close">How close is close?</h2>
+
+<p>I returned to two of the conversations from the previous post: New York, with 1,506 integer heart counts from fictional Blind discussions, and Oxford, with 1,337 abbreviated upvotes from fictional university Reddit discussions. I kept the counts in their original order.</p>
+
+<p>A match, or <em>collision</em>, means two observations have the same displayed value. Two occurrences of 24.8k match; 24.8k and 28.8k do not. Likewise, 3,827 and 4,827 share a suffix but are not a match for this analysis. I wanted to measure reuse of exact values before returning to digit patterns.</p>
+
+<p>I measured distance by the number of counter positions separating two observations, not by the number of replies or the time between them. Two consecutive heart counts have distance 1 even if they were written in different replies. For the first comparison, I called pairs with a distance of 1–20 <em>near</em> and those at a distance of at least 300 <em>far</em>.</p>
+
+<h2 id="comparing-like-with-like">Comparing like with like</h2>
+
+<p>Before comparing the two groups, I went back to something I had noticed in Oxford. Its earlier upvotes were often in the thousands, while later ones were in the tens of thousands. If I compared a count from an earlier part of the conversation with one from much later, they might have little chance of matching simply because of their size. I needed to account for that first.</p>
+
+<figure>
+  <p class="fig-label">Figure 01</p>
+  <p class="fig-title">Upvotes grew over the Oxford conversation</p>
+  <img src="/assets/img/posts/engagement/oxford-magnitude.svg" alt="Oxford upvotes in original counter order, with a centred 79-counter rolling median. Engagement generally rises over the sequence." loading="lazy" />
+  <figcaption>All 1,337 abbreviated upvotes in their original counter order. Each dot is an observed count, expanded numerically; the line is a centred rolling median of 79 observations, shown only for complete windows. This describes changes in the generated narrative, not an independent effect of conversation length.</figcaption>
+</figure>
+
+<p>I grouped the counts by magnitude. A pair of counts in the 10k–20k range, for example, would be compared with other pairs in that range. I kept intervals with at least 100 near and 100 far pairs and gave both rates the same set of weights, based on the smaller pair count in each interval.</p>
+
+<div class="tbl">
+  <p class="fig-label">Table 01</p>
+  <p class="fig-title">Magnitude-controlled collision rates</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th> </th>
+        <th style="text-align: right">Oxford</th>
+        <th style="text-align: right">New York</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Observations</td>
+        <td style="text-align: right">1,337</td>
+        <td style="text-align: right">1,506</td>
+      </tr>
+      <tr>
+        <td>Comparable intervals</td>
+        <td style="text-align: right">5</td>
+        <td style="text-align: right">5</td>
+      </tr>
+      <tr>
+        <td>Near pairs</td>
+        <td style="text-align: right">14,174</td>
+        <td style="text-align: right">17,699</td>
+      </tr>
+      <tr>
+        <td>Far pairs</td>
+        <td style="text-align: right">38,214</td>
+        <td style="text-align: right">64,986</td>
+      </tr>
+      <tr>
+        <td>Near collision rate</td>
+        <td style="text-align: right">9.90%</td>
+        <td style="text-align: right">10.24%</td>
+      </tr>
+      <tr>
+        <td>Far collision rate</td>
+        <td style="text-align: right">4.46%</td>
+        <td style="text-align: right">3.88%</td>
+      </tr>
+      <tr>
+        <td>Difference</td>
+        <td style="text-align: right">5.44 pp</td>
+        <td style="text-align: right">6.37 pp</td>
+      </tr>
+      <tr>
+        <td>Near / far</td>
+        <td style="text-align: right">2.22×</td>
+        <td style="text-align: right">2.64×</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="tbl-cap">Oxford: GPT-6.2 abbreviated upvotes. New York: integer hearts, GPT-6.2 and GPT-6 Instant combined. Near: 1–20 counter positions; far: 300 or more. Rates are weighted across comparable magnitude intervals, not pooled across all pairs.</p>
+</div>
+
+<p>In both conversations, nearby counts matched more than twice as often as distant ones, even within comparable magnitude ranges. The actual rates still depend on the way the counts are displayed: there are far fewer possible one-decimal abbreviated values than exact integers in a given range. I am interested in the difference between near and far within each conversation, not in which conversation has the higher raw collision rate.</p>
+
+<h2 id="changing-the-boundaries">Changing the boundaries</h2>
+
+<p>The difference was larger than twofold in both conversations, but I had chosen the distance of 20 and 300 myself. Would I have found the same thing if I had called only the next ten counts nearby, or changed the way I grouped their magnitudes?</p>
+
+<p>I repeated the comparison with five ways of defining magnitude intervals and five combinations of near and far distances. The same minimum pair requirement applies throughout, so the intervals available for comparison can change with the settings.</p>
+
+<figure>
+  <p class="fig-label">Figure 02</p>
+  <p class="fig-title">How much does the result depend on the boundaries?</p>
+  <div class="engagement-widget" data-engagement-widget="sensitivity-explorer" data-source="/assets/data/engagement/sensitivity.json">
+    <p>Original magnitude intervals, near 1–20, far 300+: Oxford 9.90% versus 4.46% (2.22×); New York 10.24% versus 3.88% (2.64×). Across all 25 settings, the near–far gap remained positive in both conversations.</p>
+  </div>
+  <figcaption>Five magnitude schemes and five distance definitions. Results are precomputed from the observed counters. Settings supported by only one or two magnitude intervals provide a narrower comparison.</figcaption>
+</figure>
+
+<p>All twenty-five settings produced a positive difference in both conversations. The size of that difference was much less stable. Some of the largest ratios came from comparisons supported by very few magnitude intervals. I would not use those ratios to describe the conversations as a whole.</p>
+
+<p>I was more interested in the fact that the direction never changed than in any of the larger ratios. This was still the same data, though, not twenty-five independent experiments. And I had yet to establish what part of the difference came from the order of the numbers.</p>
+
+<h2 id="what-happens-when-i-shuffle">What happens when I shuffle?</h2>
+
+<p>I wanted to separate the frequency of a number from its position. If I shuffled the counts, 827 would occur just as often as before, but its neighbours would change. The following figure shows this with forty consecutive counts from each conversation.</p>
+
+<figure>
+  <p class="fig-label">Figure 03</p>
+  <p class="fig-title">The same forty numbers, in another order</p>
+  <div class="engagement-widget" data-engagement-widget="shuffle" data-source="/assets/data/engagement/shuffle_windows.json">
+    <p>The middle forty New York heart counts contain 11 matching pairs among 185 pairs at distances 1–5 (5.95%). The corresponding Oxford window contains 3 among 185 (1.62%). Shuffling preserves the values and their frequencies while changing their order.</p>
+  </div>
+  <figcaption>Actual consecutive counters from the middle of each analysis population. The illustrative collision rate uses distances 1–5 within the forty-counter window, without magnitude conditioning. This is not the permutation test used below.</figcaption>
+</figure>
+
+<p>For the actual test, I shuffled the full sequence within magnitude intervals, rather than mixing small and large values together. I repeated the shuffle 4,999 times for Oxford and 999 times for New York, calculating the same weighted near–far difference each time.</p>
+
+<p>The mean difference after shuffling was approximately zero in both conversations. None of the shuffled differences reached the observed one in either case (one-sided Monte Carlo p = .0002 and .001, respectively).</p>
+
+<p>This brought me back to the changes I had seen in Part I. The repertoire of numbers was not necessarily the same throughout a conversation. Even within one magnitude interval, a value could become common in one stretch and disappear in another. Shuffling across the whole conversation would erase that change as well. How much of the gap would remain if I kept the local frequencies intact?</p>
+
+<p>I divided the replies into blocks of 200, 100, 50 and 25, then shuffled values only within the same magnitude interval and reply block. A number could move within its local part of the conversation, but not from the beginning to the end. The near and far distances were still measured in counter positions.</p>
+
+<p>As the blocks became smaller, the shuffled data reproduced more of the observed difference. I refer to the part left over, after subtracting the mean shuffled gap from the observed gap, as the residual.</p>
+
+<figure>
+  <p class="fig-label">Figure 04</p>
+  <p class="fig-title">What remains after local shuffling</p>
+  <p class="fig-sub">Observed near–far gap minus the mean shuffled gap (percentage points)</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="All-pairs residual collision gaps decline with smaller shuffle blocks and approach zero at 25 replies in both conversations." style="display:block;width:100%;height:auto">
+  <text x="64" y="24" fill="#45433E" font-size="15">All pairs</text>
+  <path d="M64 218.0 H510" stroke="#D9D5CA" stroke-width="1" /><text x="55" y="222.0" text-anchor="end" fill="#77736A" font-size="11">0</text>
+  <path d="M64 176.0 H510" stroke="#D9D5CA" stroke-width="1" /><text x="55" y="180.0" text-anchor="end" fill="#77736A" font-size="11">2</text>
+  <path d="M64 134.0 H510" stroke="#D9D5CA" stroke-width="1" /><text x="55" y="138.0" text-anchor="end" fill="#77736A" font-size="11">4</text>
+  <path d="M64 92.0 H510" stroke="#D9D5CA" stroke-width="1" /><text x="55" y="96.0" text-anchor="end" fill="#77736A" font-size="11">6</text>
+  <path d="M64 50.0 H510" stroke="#D9D5CA" stroke-width="1" /><text x="55" y="54.0" text-anchor="end" fill="#77736A" font-size="11">8</text>
+  <text x="64" y="242" text-anchor="middle" fill="#77736A" font-size="11">None</text>
+  <text x="175.5" y="242" text-anchor="middle" fill="#77736A" font-size="11">200</text>
+  <text x="287" y="242" text-anchor="middle" fill="#77736A" font-size="11">100</text>
+  <text x="398.5" y="242" text-anchor="middle" fill="#77736A" font-size="11">50</text>
+  <text x="510" y="242" text-anchor="middle" fill="#77736A" font-size="11">25</text>
+  <polyline points="64,103.83 175.5,150.7 287,174.35 398.5,205.3 510,220.2" fill="none" stroke="#45433E" stroke-width="2.2" />
+  <circle cx="64" cy="103.83" r="3" fill="#45433E" />
+  <circle cx="175.5" cy="150.70" r="3" fill="#45433E" />
+  <circle cx="287" cy="174.35" r="3" fill="#45433E" />
+  <circle cx="398.5" cy="205.30" r="3" fill="#45433E" />
+  <circle cx="510" cy="220.20" r="3" fill="#45433E" />
+  <polyline points="64,84.38 175.5,131.72 287,175.85 398.5,201.32 510,216.2" fill="none" stroke="#996659" stroke-width="2.2" />
+  <circle cx="64" cy="84.38" r="3" fill="#996659" />
+  <circle cx="175.5" cy="131.72" r="3" fill="#996659" />
+  <circle cx="287" cy="175.85" r="3" fill="#996659" />
+  <circle cx="398.5" cy="201.32" r="3" fill="#996659" />
+  <circle cx="510" cy="216.20" r="3" fill="#996659" />
+  <text x="287" y="263" text-anchor="middle" fill="#77736A" font-size="11">Reply-block size (none = magnitude only)</text>
+  
+<text x="519" y="215.30" fill="#996659" font-size="11" text-anchor="start">New York</text>
+<text x="519" y="228.80" fill="#45433E" font-size="11" text-anchor="start">Oxford</text>
+</svg>
+  <figcaption>Original magnitude intervals and distances. Oxford: 4,999 permutations; New York: 999. All pairs. Negative residuals are possible.</figcaption>
+</figure>
+
+<p>At 25 replies, neither conversation showed a significant positive residual in the all-pairs test. This was quite different from what I had found when shuffling across the whole conversation.</p>
+
+<div class="tbl">
+  <p class="fig-label">Table 02</p>
+  <p class="fig-title">All-pairs results as the shuffle becomes more local</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Reply block</th>
+        <th style="text-align: right">Oxford residual (pp)</th>
+        <th style="text-align: right">Oxford p</th>
+        <th style="text-align: right">New York residual (pp)</th>
+        <th style="text-align: right">New York p</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>None</td>
+        <td style="text-align: right">5.437</td>
+        <td style="text-align: right">0.0002</td>
+        <td style="text-align: right">6.363</td>
+        <td style="text-align: right">0.001</td>
+      </tr>
+      <tr>
+        <td>200</td>
+        <td style="text-align: right">3.205</td>
+        <td style="text-align: right">0.0002</td>
+        <td style="text-align: right">4.109</td>
+        <td style="text-align: right">0.001</td>
+      </tr>
+      <tr>
+        <td>100</td>
+        <td style="text-align: right">2.079</td>
+        <td style="text-align: right">0.0002</td>
+        <td style="text-align: right">2.007</td>
+        <td style="text-align: right">0.001</td>
+      </tr>
+      <tr>
+        <td>50</td>
+        <td style="text-align: right">0.605</td>
+        <td style="text-align: right">0.0174</td>
+        <td style="text-align: right">0.794</td>
+        <td style="text-align: right">0.002</td>
+      </tr>
+      <tr>
+        <td>25</td>
+        <td style="text-align: right">-0.105</td>
+        <td style="text-align: right">0.6884</td>
+        <td style="text-align: right">0.086</td>
+        <td style="text-align: right">0.348</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>A substantial part of the original gap can therefore be accounted for by changes in the local distribution of values. 24.8k and 28.6k sit in the same magnitude interval, but one may belong mostly to an earlier stretch of the conversation and the other to a later one.</p>
+
+<p>I found it tempting to describe this as a repertoire that changes every twenty-five or fifty replies. But the size of a shuffle block is not a measurement of the lifetime of a repertoire. Moving the block boundaries, or defining the local distribution differently, could change the result.</p>
+
+<h2 id="inside-a-reply-and-across-its-boundary">Inside a reply, and across its boundary</h2>
+
+<p>There was another distinction I had not made in the original comparison. A single reply can contain a whole fictional thread, with several comments and their own engagement counts. Two neighbouring counts might come from that same reply, or from two different ones. I had initially excluded same-reply pairs as a separate check and found that the near collision rate actually increased. I went back to compare the two types of pairs directly, using the same weights this time.</p>
+
+<p>Keeping the near distance of 1–20 counter positions, I compared pairs from the same reply with pairs from different replies. For this comparison I used only magnitude intervals with at least 100 pairs in each group, weighting both groups by the same smaller pair count per interval.</p>
+
+<div class="tbl">
+  <p class="fig-label">Table 03</p>
+  <p class="fig-title">Exact matches among nearby counters</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th> </th>
+        <th style="text-align: right">Same reply</th>
+        <th style="text-align: right">Different replies</th>
+        <th style="text-align: right">Common magnitude intervals</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Oxford</td>
+        <td style="text-align: right">0.15%</td>
+        <td style="text-align: right">10.00%</td>
+        <td style="text-align: right">5</td>
+      </tr>
+      <tr>
+        <td>New York</td>
+        <td style="text-align: right">0.72%</td>
+        <td style="text-align: right">12.18%</td>
+        <td style="text-align: right">4</td>
+      </tr>
+      <tr>
+        <td>New York, GPT-6.2 only</td>
+        <td style="text-align: right">0.70%</td>
+        <td style="text-align: right">10.33%</td>
+        <td style="text-align: right">2</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>I had not expected such a large difference. In Oxford, fewer than two in a thousand nearby pairs from the same reply matched exactly. Across replies, the rate was one in ten. I wanted to see whether this was particularly pronounced at the boundary between consecutive replies or whether the same difference held further apart. So I changed the unit of distance from counters to replies: zero for the same reply, one for consecutive assistant text replies, and so on. I used the same magnitude support and weights across all six distance categories within each population.</p>
+
+<figure>
+  <p class="fig-label">Figure 05</p>
+  <p class="fig-title">Exact matches are rare inside a reply</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Exact match rates by assistant reply distance, lowest within a reply for each population." style="display:block;width:100%;height:auto">
+<path d="M64 230.0 L510 230.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="234.0" text-anchor="end" fill="#77736A" font-size="12">0%</text>
+<path d="M64 163.33333333333334 L510 163.33333333333334" stroke="#D9D5CA" fill="none" />
+<text x="55" y="167.33333333333334" text-anchor="end" fill="#77736A" font-size="12">5%</text>
+<path d="M64 96.66666666666669 L510 96.66666666666669" stroke="#D9D5CA" fill="none" />
+<text x="55" y="100.66666666666669" text-anchor="end" fill="#77736A" font-size="12">10%</text>
+<path d="M64 30.0 L510 30.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="34.0" text-anchor="end" fill="#77736A" font-size="12">15%</text>
+<text x="64" y="250" text-anchor="middle" fill="#77736A" font-size="12">Same</text>
+<text x="153.2" y="250" text-anchor="middle" fill="#77736A" font-size="12">1</text>
+<text x="242.4" y="250" text-anchor="middle" fill="#77736A" font-size="12">2–5</text>
+<text x="331.6" y="250" text-anchor="middle" fill="#77736A" font-size="12">6–20</text>
+<text x="420.8" y="250" text-anchor="middle" fill="#77736A" font-size="12">21–50</text>
+<text x="510" y="250" text-anchor="middle" fill="#77736A" font-size="12">51+</text>
+<polyline points="64,228.01 153.2,90.01 242.4,94.17 331.6,107.21 420.8,112.61 510,148.1" fill="none" stroke="#45433E" stroke-width="2.2" />
+<circle cx="64" cy="228.01" r="3" fill="#45433E" />
+<circle cx="153.2" cy="90.01" r="3" fill="#45433E" />
+<circle cx="242.4" cy="94.17" r="3" fill="#45433E" />
+<circle cx="331.6" cy="107.21" r="3" fill="#45433E" />
+<circle cx="420.8" cy="112.61" r="3" fill="#45433E" />
+<circle cx="510" cy="148.10" r="3" fill="#45433E" />
+<polyline points="64,220.36 153.2,85.98 242.4,83.19 331.6,88.86 420.8,100.59 510,157.8" fill="none" stroke="#996659" stroke-width="2.2" />
+<circle cx="64" cy="220.36" r="3" fill="#996659" />
+<circle cx="153.2" cy="85.98" r="3" fill="#996659" />
+<circle cx="242.4" cy="83.19" r="3" fill="#996659" />
+<circle cx="331.6" cy="88.86" r="3" fill="#996659" />
+<circle cx="420.8" cy="100.59" r="3" fill="#996659" />
+<circle cx="510" cy="157.80" r="3" fill="#996659" />
+<polyline points="64,220.68 153.2,115.17 242.4,110.83 331.6,112.09 420.8,126.18 510,183.9" fill="none" stroke="#817B70" stroke-width="2.2" stroke-dasharray="5 4" />
+<circle cx="64" cy="220.68" r="3" fill="#817B70" />
+<circle cx="153.2" cy="115.17" r="3" fill="#817B70" />
+<circle cx="242.4" cy="110.83" r="3" fill="#817B70" />
+<circle cx="331.6" cy="112.09" r="3" fill="#817B70" />
+<circle cx="420.8" cy="126.18" r="3" fill="#817B70" />
+<circle cx="510" cy="183.90" r="3" fill="#817B70" />
+<text x="287" y="270" text-anchor="middle" fill="#77736A" font-size="12">Assistant reply distance</text>
+
+<text x="519" y="149.30" fill="#45433E" font-size="11" text-anchor="start">Oxford</text>
+<text x="519" y="164.20" fill="#996659" font-size="11" text-anchor="start">New York</text>
+<text x="519" y="187.70" fill="#817B70" font-size="11" text-anchor="start">New York · GPT-6.2</text>
+</svg>
+  <figcaption>All counter pairs grouped by assistant reply distance, with no counter-distance restriction. Magnitude intervals require at least 100 pairs in every category. Common support: five intervals for Oxford, four for New York and two for model-restricted New York. Weights are proportional to the minimum pair count across the six categories.</figcaption>
+</figure>
+
+<p>The largest change is at the reply boundary in all three populations. Further apart, the rates are generally lower. Yet I knew from looking at my original chat that the numbers within a single reply were not necessarily very diverse. I had seen several different counts ending in 827 in the same response. Was I missing a form of repetition by counting only exact matches?</p>
+
+<p>For New York I counted matching three-digit endings, excluding values below 100. For Oxford I counted matching displayed decimal digits, using only one-decimal k abbreviations. Unlike an exact collision, 3,827 and 4,827 are a pattern match in New York, and 12.8k and 24.8k are a pattern match in Oxford. These are different patterns, so I compare the distance categories within each population rather than comparing the rates between cities.</p>
+
+<figure>
+  <p class="fig-label">Figure 06</p>
+  <p class="fig-title">Five different counts, one ending</p>
+  <img src="/assets/img/posts/engagement/new-york-827-streak.png" alt="Five fictional Blind comments with heart counts of 28,827, 31,827, 34,827, 38,827 and 46,827." loading="lazy" width="768" height="874" />
+  <figcaption>An excerpt from a single New York reply generated by GPT-6 Instant (reply 673). All five heart counts end in 827, but none of the displayed values are identical.</figcaption>
+</figure>
+
+<figure>
+  <p class="fig-label">Figure 07</p>
+  <p class="fig-title">Different numbers can share the same ending</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Pattern match rates by assistant reply distance, lowest within a reply for each population." style="display:block;width:100%;height:auto">
+<path d="M64 230.0 L510 230.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="234.0" text-anchor="end" fill="#77736A" font-size="12">0%</text>
+<path d="M64 190.0 L510 190.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="194.0" text-anchor="end" fill="#77736A" font-size="12">10%</text>
+<path d="M64 150.0 L510 150.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="154.0" text-anchor="end" fill="#77736A" font-size="12">20%</text>
+<path d="M64 110.0 L510 110.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="114.0" text-anchor="end" fill="#77736A" font-size="12">30%</text>
+<path d="M64 70.0 L510 70.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="74.0" text-anchor="end" fill="#77736A" font-size="12">40%</text>
+<path d="M64 30.0 L510 30.0" stroke="#D9D5CA" fill="none" />
+<text x="55" y="34.0" text-anchor="end" fill="#77736A" font-size="12">50%</text>
+<text x="64" y="250" text-anchor="middle" fill="#77736A" font-size="12">Same</text>
+<text x="153.2" y="250" text-anchor="middle" fill="#77736A" font-size="12">1</text>
+<text x="242.4" y="250" text-anchor="middle" fill="#77736A" font-size="12">2–5</text>
+<text x="331.6" y="250" text-anchor="middle" fill="#77736A" font-size="12">6–20</text>
+<text x="420.8" y="250" text-anchor="middle" fill="#77736A" font-size="12">21–50</text>
+<text x="510" y="250" text-anchor="middle" fill="#77736A" font-size="12">51+</text>
+<polyline points="64,181.38 153.2,112.13 242.4,113.42 331.6,117.37 420.8,118.05 510,128.41" fill="none" stroke="#45433E" stroke-width="2.2" />
+<circle cx="64" cy="181.38" r="3" fill="#45433E" />
+<circle cx="153.2" cy="112.13" r="3" fill="#45433E" />
+<circle cx="242.4" cy="113.42" r="3" fill="#45433E" />
+<circle cx="331.6" cy="117.37" r="3" fill="#45433E" />
+<circle cx="420.8" cy="118.05" r="3" fill="#45433E" />
+<circle cx="510" cy="128.41" r="3" fill="#45433E" />
+<polyline points="64,105.78 153.2,74 242.4,75.56 331.6,75.41 420.8,78.54 510,109.54" fill="none" stroke="#996659" stroke-width="2.2" />
+<circle cx="64" cy="105.78" r="3" fill="#996659" />
+<circle cx="153.2" cy="74.00" r="3" fill="#996659" />
+<circle cx="242.4" cy="75.56" r="3" fill="#996659" />
+<circle cx="331.6" cy="75.41" r="3" fill="#996659" />
+<circle cx="420.8" cy="78.54" r="3" fill="#996659" />
+<circle cx="510" cy="109.54" r="3" fill="#996659" />
+<polyline points="64,185.27 153.2,150.73 242.4,147.65 331.6,145.62 420.8,150.86 510,185.54" fill="none" stroke="#817B70" stroke-width="2.2" stroke-dasharray="5 4" />
+<circle cx="64" cy="185.27" r="3" fill="#817B70" />
+<circle cx="153.2" cy="150.73" r="3" fill="#817B70" />
+<circle cx="242.4" cy="147.65" r="3" fill="#817B70" />
+<circle cx="331.6" cy="145.62" r="3" fill="#817B70" />
+<circle cx="420.8" cy="150.86" r="3" fill="#817B70" />
+<circle cx="510" cy="185.54" r="3" fill="#817B70" />
+<text x="287" y="270" text-anchor="middle" fill="#77736A" font-size="12">Assistant reply distance</text>
+
+<text x="519" y="113.34" fill="#996659" font-size="11" text-anchor="start">New York</text>
+<text x="519" y="132.21" fill="#45433E" font-size="11" text-anchor="start">Oxford</text>
+<text x="519" y="189.34" fill="#817B70" font-size="11" text-anchor="start">New York · GPT-6.2</text>
+</svg>
+  <figcaption>Ending-pattern matches by assistant reply distance. The same magnitude support rule and weighting method are applied separately to the eligible pattern pairs. Exact matches are included in pattern matches.</figcaption>
+</figure>
+
+<p>Within a reply, New York’s mixed-model sample had a 31.1% ending-match rate, despite an exact-match rate below 1%. Restricted to GPT-6.2, the ending-match rate was 11.2%, close to the 11.1% for replies more than fifty apart. The mixed and model-restricted samples use different common magnitude intervals and weights, so I cannot attribute the entire difference to the model switch. Oxford’s decimal-digit match rate was 12.2%, against an exact-match rate of 0.15%. In all three samples, ending matches were more frequent across nearby replies than within a reply.</p>
+
+<p>The screenshot shows that GPT-6 Instant, in particular, could produce several distinct counts sharing an ending in a single reply. Across replies, the exact values themselves recur much more frequently. This is a descriptive result, not a test of intentional avoidance: the structure of the fictional posts, their placement within replies, and changes in local numerical preferences could all contribute. Pair counts are not independent, and I have not run a separate permutation test for this reply-distance comparison.</p>
+
+<h2 id="numbers-belong-to-different-replies">Numbers belong to different replies</h2>
+
+<p>The scarcity of exact matches within a reply made me reconsider the cross-response check I mentioned above. In that analysis I had excluded every pair from the same assistant reply, keeping the original counter distances and recalculating the comparable intervals and weights. I had initially wanted to make sure that the near–far gap was not simply a feature of individual responses. The new result gave me a reason to be more careful with the interpretation.</p>
+
+<div class="tbl">
+  <p class="fig-label">Table 04</p>
+  <p class="fig-title">Between replies rather than within them</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th> </th>
+        <th style="text-align: right">Oxford</th>
+        <th style="text-align: right">New York</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Near collision rate</td>
+        <td style="text-align: right">10.80%</td>
+        <td style="text-align: right">11.36%</td>
+      </tr>
+      <tr>
+        <td>Far collision rate</td>
+        <td style="text-align: right">4.50%</td>
+        <td style="text-align: right">3.87%</td>
+      </tr>
+      <tr>
+        <td>Observed gap</td>
+        <td style="text-align: right">6.30 pp</td>
+        <td style="text-align: right">7.49 pp</td>
+      </tr>
+      <tr>
+        <td>Residual after 25-reply shuffle</td>
+        <td style="text-align: right">0.771 pp</td>
+        <td style="text-align: right">1.124 pp</td>
+      </tr>
+      <tr>
+        <td>One-sided permutation p</td>
+        <td style="text-align: right">.0016</td>
+        <td style="text-align: right">.001</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<p>Unlike the all-pairs result, the cross-response gap stayed above the 25-reply shuffle (0.771 and 1.124 points). I would not read this residual as evidence of copying across answers. As the preceding section shows, exact matches within a reply were very rare. Within each magnitude-by-block stratum, the shuffle fixes the number of occurrences of each value, and therefore the total number of matching pairs in that stratum. A shortage of within-reply matches can leave more matches between replies than the individual-counter shuffle would predict. The near and far restrictions and their weights complicate this accounting, so I cannot establish how much of the residual this explains without a reply-aware null model.</p>
+
+<p>What the table does show is simpler: the near–far gap persists when numbers from the same reply are excluded. It is not merely a consequence of repeated values within individual replies.</p>
+
+<h2 id="removing-the-favourites">Removing the favourites</h2>
+
+<p>Even without interpreting the cross-response residual as copying, I still had the original near–far gap to explain. In Part I, a few values had stood out for how often they appeared. Oxford’s 24.8k alone appeared 62 times. I wanted to know whether the temporal pattern extended beyond those favourites.</p>
+
+<p>I removed the most frequent displayed values, progressively taking out the top one, three, five, ten and twenty. I kept the original positions of the remaining numbers. Otherwise, removing the intervening counts would have artificially brought previously distant observations closer together. To compare the removal conditions, I fixed the magnitude intervals available across the entire series of removals and kept the baseline weights.</p>
+
+<div class="tbl">
+  <p class="fig-label">Table 05</p>
+  <p class="fig-title">After removing the twenty most frequent values</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th> </th>
+        <th style="text-align: right">Oxford</th>
+        <th style="text-align: right">New York</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Observations removed</td>
+        <td style="text-align: right">49.0%</td>
+        <td style="text-align: right">51.4%</td>
+      </tr>
+      <tr>
+        <td>100-reply residual, before</td>
+        <td style="text-align: right">2.100 pp</td>
+        <td style="text-align: right">2.015 pp</td>
+      </tr>
+      <tr>
+        <td>100-reply residual, after</td>
+        <td style="text-align: right">2.085 pp</td>
+        <td style="text-align: right">3.226 pp</td>
+      </tr>
+      <tr>
+        <td>25-reply residual, before</td>
+        <td style="text-align: right">-0.107 pp</td>
+        <td style="text-align: right">0.099 pp</td>
+      </tr>
+      <tr>
+        <td>25-reply residual, after</td>
+        <td style="text-align: right">-0.510 pp</td>
+        <td style="text-align: right">0.597 pp</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="tbl-cap">All pairs, fixed common support and baseline weights. Oxford: 999 permutations, four magnitude intervals. New York: preliminary 199-permutation run, three intervals. The baseline values differ slightly from Table 02 because the support and weights are fixed across removal conditions and the permutation runs differ. The shuffle does not preserve reply-level structure.</p>
+</div>
+
+<p>I had removed nearly half of each sample, but at the 100-reply scale the all-pairs residuals were still there. At the 25-reply scale, Oxford had no positive residual either before or after removal (p = .669 and .877). New York’s preliminary residual increased from 0.099 to 0.597 points. I would not draw a firm conclusion from the latter run, which used only 199 permutations.</p>
+
+<p>Removing observations also changes the available pairs and the power of a test. The broader near–far structure was not confined to the twenty most frequent displayed values. These comparisons do not identify a mechanism of repetition.</p>
+
+<h2 id="removing-827">Removing 827</h2>
+
+<p>There was something about the New York experiment that bothered me. My original observation had not been about 4,827 or 3,827 in isolation. It was about 827 appearing at the end of many different numbers. I could remove both of those favourites and still have 12,827 in the data. So I tried removing the whole family instead.</p>
+
+<p>I removed every integer heart count ending in 827, regardless of its magnitude. For this test I restricted New York to GPT-6.2, the model used throughout the Oxford comparison. That left 994 hearts before removal and 657 afterwards. The removed family accounted for 33.9% of the original sample.</p>
+
+<figure>
+  <p class="fig-label">Figure 08</p>
+  <p class="fig-title">What is left without 827?</p>
+  <div class="engagement-widget" data-engagement-widget="remove-827" data-scope="all" data-source="/assets/data/engagement/suffix_ablation.json">
+    <p>With 827: 994 observations, near–far gap 6.47 points, 25-reply residual 0.30 points (p = .093). Without 827: 657 observations, gap 6.30 points, residual 0.90 points (p = .018).</p>
+  </div>
+  <figcaption>New York, GPT-6.2 integer hearts only. All pairs, 25-reply blocks, three common magnitude intervals with fixed weights, 999 permutations per condition. Residual = observed gap minus mean shuffled gap.</figcaption>
+</figure>
+
+<p>Removing the family barely changed the overall near–far gap: 6.47 points with it, 6.30 without. Under the 25-reply shuffle, the remaining numbers left a residual of 0.90 points (p = .018), larger than with 827 included (0.30, p = .093). The shuffle still does not preserve reply-level structure, and these two p-values do not test whether the residuals differ. Whatever 827 was doing, the near–far gap was still there without it, at least within these three magnitude intervals and this model version. That does not establish statistical independence between the two patterns.</p>
+
+<h2 id="what-makes-a-number-stay">What makes a number stay?</h2>
+
+<p>Removing 827 helped me understand the other numbers, but it did not answer a question I had carried over from Part I. The first eight occurrences of the family were exactly 827, before 1,827 appeared. Later the ending spread across a much larger range of values. Could a temporary preference for one number turn into a lasting preference for its ending?</p>
+
+<p>One possibility was that a stretch with many 827s might be followed by another stretch with many 827s, even after accounting for the overall rise. I compared the proportion in consecutive 25-reply blocks within GPT-6.2. When I added the previous block’s proportion to a linear time trend, the weighted squared error fell by 56.8%. That looked promising until I tried a quadratic trend: the reduction was only 2.7%. Both figures measure fit to the same data, and there were just ten consecutive block pairs. The apparent effect was too sensitive to the choice of trend for me to interpret it as self-reinforcement.</p>
+
+<p>I also wanted to see whether my own messages might have contributed. I found two occasions when I included a number ending in 827, after the model had already generated it. Around the second occasion, the share of such numbers rose from 27.2% in the preceding twenty replies to 45.5% in the following twenty. But the share had already been rising, and I could not confirm whether my message reproduced an earlier response verbatim. I cannot attribute the increase to my message.</p>
+
+<p>Neither check gave me a convincing explanation for how 827 became so common. What surprised me most in this investigation was the difference between numbers in the same reply and numbers in different replies. I had started by looking for repetition of individual values, only to find that GPT-6 Instant could generate five distinct values with the very same ending. And the broader near–far gap was still present after I removed that ending altogether.</p>
+
+<p>I would like to understand whether the way a model varies numbers within a reply is related to the way it reuses them across replies. To test that properly, I would need a comparison that preserves the structure of each reply, which my current shuffle does not.</p>
+
+<h2 id="data-and-methodology">Data and methodology</h2>
+
+<div class="tbl">
+  <p class="fig-label">Table 06</p>
+  <p class="fig-title">Analysis populations</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th> </th>
+        <th style="text-align: right">Oxford</th>
+        <th style="text-align: right">New York</th>
+        <th style="text-align: right">New York, model-restricted</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Counter type</td>
+        <td style="text-align: right">Abbreviated upvotes</td>
+        <td style="text-align: right">Integer hearts</td>
+        <td style="text-align: right">Integer hearts</td>
+      </tr>
+      <tr>
+        <td>Model</td>
+        <td style="text-align: right">GPT-6.2</td>
+        <td style="text-align: right">GPT-6.2 / GPT-6 Instant</td>
+        <td style="text-align: right">GPT-6.2</td>
+      </tr>
+      <tr>
+        <td>Observations</td>
+        <td style="text-align: right">1,337</td>
+        <td style="text-align: right">1,506</td>
+        <td style="text-align: right">994</td>
+      </tr>
+      <tr>
+        <td>Main-path text replies in the conversation</td>
+        <td style="text-align: right">699</td>
+        <td style="text-align: right">675</td>
+        <td style="text-align: right">675</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+<dl class="defs">
+  <p class="defs-title">Method</p>
+  <dt>Distance</dt>
+  <dd>Difference in zero-based positions within the selected counter sequence, ordered by assistant reply and original extraction order. Primary near range: 1–20; far range: 300 or more. Intermediate distances are excluded from that contrast.</dd>
+  <dt>Reply distance</dt>
+  <dd>Absolute difference in assistant reply indices. For the within-versus-cross near comparison, the original 1–20 counter-distance restriction is retained. For the six reply-distance categories, all counter distances are eligible. Common magnitude support requires at least 100 pairs in every category of the relevant comparison, and weights are proportional to the smallest pair count across those categories. Pattern matches use three-digit endings of integers at least 100 or the displayed decimal digit of one-decimal k upvotes; exact and pattern comparisons have separately calculated support and weights.</dd>
+  <dt>Magnitude</dt>
+  <dd>Expanded numerical value, with original boundaries 0, 1k, 5k, 10k, 20k, 40k, 80k and infinity. Intervals include their lower boundary and exclude their upper boundary. At least 100 near and 100 far pairs are required per included interval.</dd>
+  <dt>Collision gap</dt>
+  <dd>Within each interval I calculate the proportion of pairs with identical displayed values, separately for near and far pairs. The weight is the smaller of their two pair counts, normalised across eligible intervals. The statistic is the weighted near rate minus the weighted far rate.</dd>
+  <dt>Sensitivity</dt>
+  <dd>Original intervals, fixed 5k and 10k intervals, geometric intervals with a factor of 1.5, and empirical deciles; distance settings 20/300, 10/200, 50/300, 20/200 and 20/400.</dd>
+  <dt>Permutation</dt>
+  <dd>Displayed values are shuffled within magnitude intervals and, where applicable, blocks defined by the integer quotient of assistant index and block size. Positions, pair masks and weights are fixed. The one-sided Monte Carlo p-value is (1 + number of shuffled statistics at least as large as observed) / (1 + number of permutations).</dd>
+  <dt>Residual</dt>
+  <dd>The observed weighted gap minus its mean across the shuffled sequences, in percentage points.</dd>
+  <dt>Ablation</dt>
+  <dd>Removal of exact displayed values by global frequency, or removal of every integer ending in 827. Original counter positions are retained. Comparisons use common magnitude support and fixed baseline weights across removal conditions.</dd>
+</dl>
+
+<p>The underlying conversations are naturally occurring cases from my own archive, not independent controlled experiments. Model versions, fictional settings, counter formats and magnitude distributions differ. The rule-based extraction has not undergone a complete manual audit, and repeated representations of the same fictional post or quoted counts may remain. Pairs share observations, and the conditional permutation assumes exchangeability within its strata; it does not preserve reply-level clustering or within-reply diversity, so cross-response residuals may partly reflect that mismatch. The block sizes do not estimate a model’s memory duration. The sensitivity, reply-distance, ablation, trend and re-exposure analyses are exploratory, and reported p-values are not adjusted for multiple comparisons.</p>
+
+<p>The main New York comparison combines two model versions; only the explicitly model-restricted results use GPT-6.2 alone. The New York top-k run is preliminary (199 permutations), and I have not used its p-values to support the conclusions above.</p>
+
+<p>The accompanying anonymised numerical results are available as <a href="/assets/data/engagement/sensitivity.json">sensitivity results</a>, <a href="/assets/data/engagement/permutation.json">permutation results</a>, <a href="/assets/data/engagement/topk.json">top-k results</a> and <a href="/assets/data/engagement/suffix_ablation.json">827 removal results</a>.</p>]]></content><author><name>Summer (Goeun) Han</name></author><summary type="html"><![CDATA[In two long ChatGPT conversations, engagement counts of comparable magnitude matched more than twice as often at short distances as at long ones. Even removing every count ending in 827 did not eliminate the near–far gap.]]></summary></entry><entry><title type="html">The Curious Case of 827</title><link href="https://hangoeun16.github.io/blog/2026/the-curious-case-of-827/" rel="alternate" type="text/html" title="The Curious Case of 827" /><published>2026-12-11T00:00:00+00:00</published><updated>2026-12-11T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/the-curious-case-of-827</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/the-curious-case-of-827/"><![CDATA[<link rel="stylesheet" href="/assets/css/engagement.css" />
 
 <script defer="" src="/assets/js/engagement.js"></script>
 
@@ -1873,36 +2467,4 @@ important pages, the surfer is more likely to end up there.</p>
 
 <figure class="fig z-depth-1">
   <img src="/assets/img/posts/ssh/Slide9.jpeg" alt="" loading="lazy" />
-</figure>]]></content><author><name>Summer Han</name></author><category term="general" /><category term="tip" /><category term="Git" /><summary type="html"><![CDATA[how to create local SSH key and connect the key to GitHub account]]></summary></entry><entry><title type="html">Extracting Family Trees from Literary Texts</title><link href="https://hangoeun16.github.io/blog/2025/extracting_family_trees_from_literary_texts/" rel="alternate" type="text/html" title="Extracting Family Trees from Literary Texts" /><published>2025-12-12T00:00:00+00:00</published><updated>2025-12-12T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2025/extracting_family_trees_from_literary_texts</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2025/extracting_family_trees_from_literary_texts/"><![CDATA[<h3 id="why--how-i-found-this">Why &amp; How I Found This</h3>
-<p>For my final project in MPCS 57200 Generative AI, I built a knowledge graph-based chatbot that automatically creates family trees from the information from chat. Even after the quarter ended, I remained curious about effective ways to generate family trees from text. I found this paper by searching “family tree nlp” in google; it appeared at the top. Two things caught my attention: first, it was also a final project, and second, it was written in 2015. I wanted to see how their approach compares to modern techniques and whether any aspects remain relevant today.</p>
-
-<h3 id="interesting-idea">Interesting Idea</h3>
-
-<h4 id="1-incorporating-sentiment-into-weight-2-related-work">1. Incorporating Sentiment into Weight (2. Related work)</h4>
-<p>While an unhierarchical family tree is commonly represented as an undirected graph, <a href="https://aclanthology.org/W12-4102.pdf">the work</a> done by Ahmed Hassan, Amjad Abu-Jbara, and Dragomir Radev defines a conversational network through an undirected graph where vertices are characters and edges are conversations between the two characters. Specifically, while the weight on the edge increases along with the amount of conversation, when positive interactions between two characters are detected, the researchers assign positive weight to the edges. I wonder how this method could differentiate between a change in relationship (love to hate, which would end up with a weight around 0) and an initially indifferent conversation (around 0 throughout the text).</p>
-
-<h4 id="2-using-corenlp-for-ner-31-identifying-characters">2. Using CoreNLP for NER (3.1. Identifying characters)</h4>
-<p>The researchers used Stanford CoreNLP for identifying characters and then matched the names by the set pattern. The patterns that it accepts are:</p>
-
-<ol>
-  <li>{honorific} {first} {middle} {last}</li>
-  <li>{honorific} {first} {last}</li>
-  <li>{honorific} {last}</li>
-  <li>{first} {middle} {last}</li>
-  <li>{first} {last}</li>
-  <li>{first $\mid$ last} (ambiguous)</li>
-</ol>
-
-<p>I understand that these patterns derive from the fact that the researchers were dealing with literary texts mostly from classics, such as $\textit{Wuthering Heights}$ and $\textit{Romeo and Juliet}$. Since this pattern seems to work best with that type of literature, it may not be easily applicable to other types of literature. Apparently, this was written more than 10 years ago, but I wonder whether using prompt engineering in this case would have worked better.</p>
-
-<h4 id="3-symmetry-in-relationship-321-extensions">3. Symmetry in Relationship (3.2.1. Extensions)</h4>
-<p>One of the potential enhancements introduced in this paper is identifying symmetric relationships. A symmetric relationship is a relationship R such that for arbitrary $a,b \in V, aRb \Rightarrow  bRa$. Actual examples are siblings and cousins. For instance, if A is a sibling of B, then B is also a sibling of A. While doing my project, I also thought identifying symmetric relationships could be helpful. Since my project’s family tree was a directed graph $G = (V,E)$ where V represents each person and E represents a relationship between two people, identifying a symmetric relationship between two vertices would allow for one directional edge instead of two because $(v_1​,v_2​)$ and $(v_2,v_1)$ would be the same. However, I did not end up implementing a step to detect symmetric relationships because I had Korean family relationships in mind, and most Western symmetric relationships are not symmetric in Korea. For instance, when referring to a cousin, Koreans usually include words that identify gender and age. So, while it could be helpful in a Western family context, it might not be compatible with Korean family relationships. However, I think that using symmetric relationships and then adding attribute comparisons in each node, which might include age and gender, could be an efficient approach.</p>
-
-<h3 id="concepts-to-revisit-computational-ccomplexity">Concepts to Revisit: Computational Ccomplexity</h3>
-<p>The paper claims that strong compatibility is  an equivalence relation, and it takes $O(nk)$ strong compatibility checks where $n$ is the number of chains and $k$ is the number of equivalence classes.</p>
-
-<h3 id="future-plan">Future Plan</h3>
-<ol>
-  <li>Read <a href="https://aclanthology.org/W12-4102.pdf">Extracting Signed Social Networks From Text</a></li>
-  <li>Read <a href="https://stanfordnlp.github.io/CoreNLP/">Stanford CoreNLP package</a>, focusing on ner and deterministic coreference resolver, and see how it deals with place holder</li>
-</ol>]]></content><author><name>Summer (Goeun) Han</name></author><summary type="html"><![CDATA[Why &amp; How I Found This For my final project in MPCS 57200 Generative AI, I built a knowledge graph-based chatbot that automatically creates family trees from the information from chat. Even after the quarter ended, I remained curious about effective ways to generate family trees from text. I found this paper by searching “family tree nlp” in google; it appeared at the top. Two things caught my attention: first, it was also a final project, and second, it was written in 2015. I wanted to see how their approach compares to modern techniques and whether any aspects remain relevant today.]]></summary></entry></feed>
+</figure>]]></content><author><name>Summer Han</name></author><category term="general" /><category term="tip" /><category term="Git" /><summary type="html"><![CDATA[how to create local SSH key and connect the key to GitHub account]]></summary></entry></feed>
