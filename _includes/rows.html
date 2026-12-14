@@ -1,11 +1,25 @@
 {%- for s in include.data %}
 <section class="sec">
   <h2>{{ s.section }}</h2>
+  {%- if include.grid_section == s.section %}
+  <div class="studio-projects">
+    {%- for it in s.items %}
+    <article>
+      {% if it.url %}<a href="{{ it.url | relative_url }}">{% endif %}
+      {% if it.image %}<img src="{{ it.image | relative_url }}" alt="{{ it.image_alt | escape }}">{% endif %}
+      <h3>{{ it.title }}</h3>
+      {% if it.detail %}<p>{{ it.detail }}</p>{% endif %}
+      {% if it.url %}</a>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+  {%- else %}
   {%- for it in s.items %}
   {%- if it.url %}<a class="row" href="{{ it.url | relative_url }}">{% else %}<div class="row">{% endif %}
     <span class="yr">{{ it.year }}</span>
     <span><span class="t">{{ it.title }}</span>{% if it.detail %}<span class="d">{{ it.detail }}</span>{% endif %}</span>
   {%- if it.url %}</a>{% else %}</div>{% endif %}
   {%- endfor %}
+  {%- endif %}
 </section>
 {%- endfor %}
