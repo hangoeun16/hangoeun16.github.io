@@ -3,6 +3,7 @@ title: "The Curious Case of 827"
 deck: "Numerical repetition in fictional social media"
 description: "Of 1,980 engagement counts of three or more digits that ChatGPT generated in one fictional conversation, 930 ended in 827."
 date: 2026-12-11
+thumb: /assets/img/posts/engagement/curious-case-827.png
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}">
