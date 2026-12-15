@@ -3,6 +3,8 @@ layout: post
 title: "After the Screenshots"
 deck: "Revisiting language mixing in 38,542 Korean story-chat replies."
 description: "I found 34 replies with unexpected Japanese or Chinese in 420 Korean story chats. Thirty-two came from the last three months of 2025."
+thumb: /assets/img/posts/after-the-screenshots/after-the-screenshots-cover.png
+card_ratio: 4/3
 ---
 
 In June, I wrote about [twelve screenshots I took in September and October 2025](https://hangoeun16.github.io/blog/2026/chatgpt-half-lingual/). ChatGPT and I were telling stories together in Korean, going back and forth for hundreds of turns at a time. That fall, bits of Japanese started showing up in its replies. Sometimes it was a whole word, like 横顔 for 옆모습 (side profile). Sometimes it was one syllable of an English loanword, like the シ in 홈シ어터 (home theater).
