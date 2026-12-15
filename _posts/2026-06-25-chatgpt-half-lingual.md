@@ -3,6 +3,8 @@ layout: post
 title: "2025 Sep–Oct: My ChatGPT Went 0.5-Lingual"
 subtitle: "홈シ어터 and other things GPT-5 thinks are Korean"
 date: 2026-06-26
+thumb: /assets/img/posts/gpt0.5/half-lingual-cover.png
+card_ratio: 3/4
 categories: [language-corruption]
 tags: [chatgpt, openai, gpt-5, korean, japanese, language-confusion, kanji]
 description: "In fall 2025, my Korean ChatGPT conversations started leaking Japanese. Here are the patterns I found across 12 examples."
