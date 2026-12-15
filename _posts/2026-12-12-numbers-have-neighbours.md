@@ -3,7 +3,7 @@ title: "Numbers Have Neighbours"
 deck: "The temporal structure of numerical repetition"
 description: "In two long ChatGPT conversations, engagement counts of comparable magnitude matched more than twice as often at short distances as at long ones. Even removing every count ending in 827 did not eliminate the near–far gap."
 date: 2026-12-12
-thumb: /assets/img/posts/engagement/numbers-have-neighbours.webp
+thumb: /assets/img/posts/engagement/numbers-have-neighbours.png
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/engagement.css' | relative_url }}">
