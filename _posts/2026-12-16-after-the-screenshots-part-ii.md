@@ -622,7 +622,7 @@ td code{white-space:nowrap}
 <p>For 분석 I kept titles whose last run of Hangul ended in one of the 35 expressions. I counted a hit if a letter outside Hangul and Latin followed that run, with or without a space. The 225 titles ending their Korean in 분석 included six with Latin endings and one with a Unicode noncharacter. None of those seven qualified. At each month’s overall rate among the eligible titles, I’d expect about 5.2 hits for 분석 across the six months. I observed three.</p>
 <p><span id="what-i-asked"></span></p>
 <h3>What I’d asked in the five chats</h3>
-<p>I looked for 추천, 조언 and 제안 in my first message. That covers “recommendation,” “advice” and “suggestion.” <strong>I hadn’t used any of the three words once.</strong></p>
+<p>I looked for 추천, 조언 and 제안 in my first message. That covers “recommendation,” “advice” and “suggestion.” <strong>I hadn’t used any of the three words once.</strong> But I’d been asking for advice all the same.</p>
 <p>Here’s what I’d written instead. I’ve taken a short piece of each opening message and translated it.</p>
 <table>
 <thead>
