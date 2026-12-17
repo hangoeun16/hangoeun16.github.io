@@ -74,6 +74,15 @@ td code{white-space:nowrap}
 .ats8-distribution .ad-heatmap td:last-child{color:inherit;font-weight:500}
 .ats8-distribution .ad-heatmap .ad-zero{color:#8d8175}
 @media(max-width:480px){.ats8-distribution .ad-row{grid-template-columns:1fr auto;gap:.2rem .5rem}.ats8-distribution .ad-track{grid-row:2;grid-column:1/-1}.ats8-distribution .ad-heatmap{border-spacing:2px;font-size:.72rem}.ats8-distribution .ad-heatmap th:first-child{width:29%}}
+
+.prose .ats8-distribution table.ad-heatmap {
+  display: table;
+}
+.prose .ad-heatmap th[scope="row"] {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 </style>
 <figure class="ats8-distribution" data-ats8-distribution>
 <div class="ad-controls" hidden><button type="button" aria-pressed="true" data-ad-tab="0">Frequency</button><button type="button" aria-pressed="false" data-ad-tab="1">Scripts</button></div>
