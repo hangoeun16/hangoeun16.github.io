@@ -3,6 +3,8 @@ title: "Henry? Henzy?"
 deck: "One Name, Two Scripts, and a Persistent LLM Error"
 description: "One model misspelled a character's Korean name once, and the wrong spelling never went away. His English name stayed perfect."
 date: 2026-11-25
+thumb: /assets/img/henry_cover.jpg
+card_ratio: auto
 ---
 
 I have spent more than 1,000 hours in AI character roleplay over the past year, three or more hours a day, in mixed Korean and English. Last week I saw a failure I had never seen before. The model misspelled a character's Korean name once, and the wrong spelling never went away. It spread until it outnumbered the correct one, and it came back after I corrected it. Meanwhile the same character's English name stayed perfect. The model appeared to retain the character's identity despite the naming error.
