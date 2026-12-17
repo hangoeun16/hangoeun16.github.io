@@ -3,6 +3,9 @@ layout: post
 title: "After the Screenshots, Part II"
 deck: "What I found at the end of my ChatGPT titles."
 description: "I went through 4,061 chat titles. In 61 of the 63 I flagged, the script I hadn’t expected turned up in the last word."
+date: 2026-12-16
+thumb: /assets/img/after-the-screenshots-part-ii/after-the-screenshots-part-ii-thumbnail.jpg
+card_ratio: auto
 ---
 
 <div class="ats-part-ii" markdown="0">
