@@ -335,7 +335,7 @@ td code{white-space:nowrap}
 <figure class="e5 "><div><img alt="교수님 메시지 작성 siunnersөмж, 24 August." src="/assets/img/after-the-screenshots-part-ii/figure-13.png"></div><figcaption>24 August. The ending reads <strong>siunnersөмж</strong>.</figcaption></figure>
 
 <p>That was a message I was thinking of sending a professor. The last three letters are Cyrillic. They gave me a place to make a cut.</p>
-<p>I found <a href="https://www.businessingreenland.com/static/media/Air_Greenland.38ac6fc5.pdf#page=81">an Air Greenland magazine</a> with <em>siunnersuutit pitsaasut</em> alongside “Good Advice” in a heading about flying. I also found <em>зөвлөмж</em> under “advice” in <a href="https://education.nsw.gov.au/content/dam/main-education/teaching-and-learning/curriculum/multicultural-education/eald/eald-bilingual-dictionary-mongolian.pdf#page=9">an English–Mongolian dictionary</a>.</p>
+<p>I found <a href="https://www.icehorizons.com/uploads/1/3/0/2/13025593/air_greenland_in_flight_magazine_1_july_2025-compressed.pdf#page=79">an Air Greenland magazine</a> with <em>siunnersuutit pitsaasut</em> alongside “Good Advice” in a heading about flying. I also found <em>зөвлөмж</em> under “advice” in <a href="https://education.nsw.gov.au/content/dam/main-education/teaching-and-learning/curriculum/multicultural-education/eald/eald-bilingual-dictionary-mongolian.pdf#page=9">an English–Mongolian dictionary</a>.</p>
 <p>Here’s how the tokenizer I used, <code>o200k_base</code>, splits the two words if I put a space before each. Each piece below is one token. I’ve marked the space with ␠.</p>
 <style>
 .ats8-tokens{margin:2rem auto;padding:1rem 0;border-block:1px solid #e6dbc2;color:inherit;font-variant-numeric:tabular-nums}
