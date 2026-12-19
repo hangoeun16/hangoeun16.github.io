@@ -378,3 +378,20 @@ a.row:hover .t { text-decoration: underline; text-underline-offset: 4px; text-de
   .post h1 { font-size: 30px; margin-right: 44px; }
   .post-side { margin-right: 60px; }
 }
+
+/* 0.5-Lingual: preserve the wide quiz cover and readable examples. */
+.post > .thumb[src$="/half-lingual-exam-cover.png"] {
+  width: 336px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.prose .half-lingual-examples > p {
+  margin: 16px 0;
+}
+
+.prose .half-lingual-examples > :last-child {
+  margin-bottom: 4px;
+}
