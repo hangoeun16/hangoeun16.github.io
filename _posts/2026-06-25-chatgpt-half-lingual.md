@@ -19,7 +19,7 @@ In fall 2025, something changed.
 I run long Korean conversations in ChatGPT. Character-driven, narrative sessions that often pass 200 turns. I'd done this since March without issue. Then, around late September, Japanese started showing up in my Korean output. Not full sentences. Not code-switching. Single words, partial characters, script fragments slipping into otherwise fluent Korean.
 
 I didn't collect these systematically. I just screenshotted the ones that caught my eye, thinking I'd look into it later. 
-I found 12 on my phone. They fall into three patterns.
+I found 12 on my phone. They fall into four patterns.
 
 ---
  
@@ -30,24 +30,22 @@ Korean and Japanese both borrowed thousands of words from Chinese. For this case
 In this pattern, the model writes the Japanese kanji form of a word that has a direct, living Korean equivalent in Hangul.
  
 **Example: 健在**
-{% include figure.liquid path="/assets/img/posts/gpt0.5/1782936840781.jpg" %} 
+
+{% include figure.liquid path="/assets/img/posts/gpt0.5/kenzai.webp" %}
+
 > 부모님 모두 **健在**
  
 Korean writes this as 건재 (健在). Same word, same meaning, same origin. The only difference is script. The model picked the Japanese one.
  
-<details>
-<summary>4 more examples</summary>
-**志向** — "금융**志向**이 있는 경우" instead of 지향.
- 
-**浪費** — "**浪費**로 보지 않아" instead of 낭비.
- 
-**壓縮** — "모든 순간을 **壓縮**해서" instead of 압축.
- 
-**繊細** — "권위를**繊細**하게 연출하는" instead of 섬세하게. Here the kanji is followed by the Korean suffix -하게, creating a hybrid that belongs to neither language.
-
-**球** — "작은 투명 구(**球**)" this case somehow showing Japanese character inside the paranthesis. 
- 
+<details class="half-lingual-examples">
+<summary>5 more examples</summary>
+<p><strong>志向</strong> — &quot;금융<strong>志向</strong>이 있는 경우&quot; instead of 지향.</p>
+<p><strong>浪費</strong> — &quot;<strong>浪費</strong>로 보지 않아&quot; instead of 낭비.</p>
+<p><strong>壓縮</strong> — &quot;모든 순간을 <strong>壓縮</strong>해서&quot; instead of 압축.</p>
+<p><strong>繊細</strong> — &quot;권위를<strong>繊細</strong>하게 연출하는&quot; instead of 섬세하게. Here the kanji is followed by the Korean suffix -하게, creating a hybrid that belongs to neither language.</p>
+<p><strong>球</strong> — &quot;작은 투명 구(<strong>球</strong>)&quot; this case somehow showing Japanese character inside the paranthesis.</p>
 </details>
+
 These are the simplest cases. The model has the right word, the right meaning, the right grammar. It just outputs the wrong script.
  
 ---
@@ -57,7 +55,9 @@ These are the simplest cases. The model has the right word, the right meaning, t
 This is different from Pattern 1. Here, the Japanese kanji word doesn't map to a Sino-Korean equivalent that modern Korean actually uses. Korean uses a different word instead.
  
 **Example: 横顔**
- {% include figure.liquid path="/assets/img/posts/gpt0.5/1782936840781.jpg" %}
+
+{% include figure.liquid path="/assets/img/posts/after-the-screenshots/yokogao.png" %}
+
  
 > 잠깐 그 **横顔**을 봤어 —
  
@@ -67,18 +67,11 @@ The particle choice is telling. Korean has two object markers, 을 and 를, that
  
 The model wrote 横顔 but chose the particle for 옆모습. It "knew" the Korean word and applied Korean grammar to it, then wrote the Japanese kanji anyway. The confusion isn't in meaning or grammar. It's only in script.
  
-<details>
-<summary>2 more examples</summary>
-**癖** — "숨을 참는**癖**이 있어." 癖 (くせ, kuse) is 
-standard Japanese. Korean doesn't use the Hanja form. It 
-uses 버릇, a native Korean word. Again, the particle gives 
-it away: 버릇 ends in a consonant, so it takes 이. 쿠세 
-ends in a vowel, so it should take 가. The model wrote 癖 
-but applied the particle for 버릇.
- 
-
- 
+<details class="half-lingual-examples">
+<summary>1 more example</summary>
+<p><strong>癖</strong> — &quot;숨을 참는<strong>癖</strong>이 있어.&quot; 癖 (くせ, kuse) is standard Japanese. Korean doesn&#x27;t use the Hanja form. It uses 버릇, a native Korean word. Again, the particle gives it away: 버릇 ends in a consonant, so it takes 이. 쿠세 ends in a vowel, so it should take 가. The model wrote 癖 but applied the particle for 버릇.</p>
 </details>
+
 The same particle mismatch appears in both examples. The 
 model internally processes the Korean word and applies 
 Korean grammar to it. Only the surface output switches to 
@@ -116,11 +109,12 @@ Both Korean and Japanese transliterate English borrowings into their own scripts
  
 Korean writes "home theater" as 홈시어터, all Hangul. The model wrote 홈 (Hangul) + シ (katakana) + 어터 (Hangul). シ is the Japanese katakana for "시(shi)." Two transliteration systems fought over one word. Both won partially.
  
-<details>
+<details class="half-lingual-examples">
 <summary>1 more example</summary>
-**하리ントン** — "Harrington" in Korean is 해링턴. The model appears to have taken the Japanese pronunciation (ハリントン), then partially converted it: 하리 (Hangul) + ントン (katakana). This isn't the model mixing Korean and Japanese transliterations of the English name. It's the model starting from the Japanese form and half-translating it into Korean. In other conversations, the same model correctly wrote 해링턴.
- 
+<p><strong>하리ントン</strong> — &quot;Harrington&quot; in Korean is 해링턴. The model appears to have taken the Japanese pronunciation (ハリントン), then partially converted it: 하리 (Hangul) + ントン (katakana). This isn&#x27;t the model mixing Korean and Japanese transliterations of the English name. It&#x27;s the model starting from the Japanese form and half-translating it into Korean. In other conversations, the same model correctly wrote 해링턴.</p>
+<figure class="fig"><img src="{{ '/assets/img/posts/gpt0.5/1782936845986.jpg' | relative_url }}" alt="하리ントン이 움직였다." loading="lazy"></figure>
 </details>
+
 ---
  
 ## Does This Have a Name?
