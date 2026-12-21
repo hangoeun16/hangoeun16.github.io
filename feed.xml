@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-19T19:04:21+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">After the Screenshots, Part II</title><link href="https://hangoeun16.github.io/blog/2026/after-the-screenshots-part-ii/" rel="alternate" type="text/html" title="After the Screenshots, Part II" /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/after-the-screenshots-part-ii</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/after-the-screenshots-part-ii/"><![CDATA[<div class="ats-part-ii">
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://hangoeun16.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hangoeun16.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-21T18:59:15+00:00</updated><id>https://hangoeun16.github.io/feed.xml</id><title type="html">Summer (Goeun) Han</title><subtitle>Summer (Goeun) Han keeps notes on how LLMs handle long narrative: characters that flatten, Korean that decays into translationese, timelines that lose coherence.</subtitle><author><name>Summer (Goeun) Han</name></author><entry><title type="html">After the Screenshots, Part II</title><link href="https://hangoeun16.github.io/blog/2026/after-the-screenshots-part-ii/" rel="alternate" type="text/html" title="After the Screenshots, Part II" /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://hangoeun16.github.io/blog/2026/after-the-screenshots-part-ii</id><content type="html" xml:base="https://hangoeun16.github.io/blog/2026/after-the-screenshots-part-ii/"><![CDATA[<div class="ats-part-ii">
 <figure class="e5 "><div><img alt="샌드위치 냉장 보관 સલાહ, 28 September." src="/assets/img/after-the-screenshots-part-ii/figure-01.png" /></div></figure>
 
 <p>I could read enough of this ChatGPT title to find the conversation again. 샌드위치 is a sandwich. 냉장 보관 means keeping it in the fridge. I had no idea what the last word was.</p>
@@ -2727,6 +2727,13 @@ td code{white-space:nowrap}
 
 <p>At message 267 (turn 134) of a long story roleplay, after 588 correct spellings, ChatGPT (gpt-6-thinking) wrote a character’s name as 헨지 (hen-ji) instead of 헨리 (hen-ri, “Henry”).</p>
 
+<figure style="margin: 1.5rem 0;">
+  <img src="/assets/img/henry-henzy/first_henzy_highlighted.png" alt="The first appearance of 헨지 instead of 헨리." style="width: 100%; height: auto; border-radius: 12px;" />
+  <figcaption>
+    <strong>The first slip.</strong> After 588 correct Korean mentions, ChatGPT wrote 헨지 (Henzy) for the first time. The opening sentence reads “Henzy whispers from behind.”
+  </figcaption>
+</figure>
+
 <p>The model had invented the character itself, a side character written as “Henry” in English dialogue and 헨리 in Korean narration. Before the slip, he appeared in 122 of the model’s 133 replies. I typed 헨리 14 times in the chat and never typed 헨지, so the misspelling came from the model.</p>
 
 <div class="tbl">
@@ -2898,7 +2905,14 @@ td code{white-space:nowrap}
 
 <h2 id="it-drifted-inside-single-replies">It drifted inside single replies</h2>
 
-<p>In 100 replies both Korean spellings appear together. In 93 of them the reply opens with the correct name and slips partway through, switching about twice per reply and up to 10 times. In one passage, the Korean narration uses 헨리, the next line uses 헨지, and a line of English dialogue says “Henry”, all within five lines.</p>
+<p>In 100 replies both Korean spellings appear together. In 93 of them the reply opens with the correct name and slips partway through, switching about twice per reply and up to 10 times. In the example below, the spelling changes twice within a single reply.</p>
+
+<figure style="margin: 1.5rem 0;">
+  <img src="/assets/img/henry-henzy/hen_hen_hen_highlighted.png" alt="The Korean spelling switches from 헨리 to 헨지 and back to 헨리 while the English name remains Henry." style="width: 100%; height: auto; border-radius: 12px;" />
+  <figcaption>
+    <strong>One character, one reply, three Korean mentions.</strong> Henry puts down his fork (헨리), shakes his head (헨지), and raises his hand (헨리). In between, Julian addresses him correctly in English. All three Korean mentions carry the same grammatical particle, 가.
+  </figcaption>
+</figure>
 
 <h2 id="misspellings-clustered-before-one-particle">Misspellings clustered before one particle</h2>
 
