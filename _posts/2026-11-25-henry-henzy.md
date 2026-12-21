@@ -17,6 +17,16 @@ This is an exploratory case study of one conversation. I exported it and measure
 
 At message 267 (turn 134) of a long story roleplay, after 588 correct spellings, ChatGPT (gpt-6-thinking) wrote a character's name as 헨지 (hen-ji) instead of 헨리 (hen-ri, "Henry").
 
+<figure style="margin: 1.5rem 0;">
+  <img src="{{ '/assets/img/henry-henzy/first_henzy_highlighted.png' | relative_url }}"
+       alt="The first appearance of 헨지 instead of 헨리."
+       style="width: 100%; height: auto; border-radius: 12px;">
+  <figcaption>
+    <strong>The first slip.</strong> After 588 correct Korean mentions, ChatGPT wrote 헨지 (Henzy) for the first time. The opening sentence reads “Henzy whispers from behind.”
+  </figcaption>
+</figure>
+
+
 The model had invented the character itself, a side character written as "Henry" in English dialogue and 헨리 in Korean narration. Before the slip, he appeared in 122 of the model's 133 replies. I typed 헨리 14 times in the chat and never typed 헨지, so the misspelling came from the model.
 
 <div class="tbl" markdown="1">
@@ -89,7 +99,16 @@ One caution: "Henry" is a very common English word, while 헨리 is a rarer tran
 
 ## It drifted inside single replies
 
-In 100 replies both Korean spellings appear together. In 93 of them the reply opens with the correct name and slips partway through, switching about twice per reply and up to 10 times. In one passage, the Korean narration uses 헨리, the next line uses 헨지, and a line of English dialogue says "Henry", all within five lines.
+In 100 replies both Korean spellings appear together. In 93 of them the reply opens with the correct name and slips partway through, switching about twice per reply and up to 10 times. In the example below, the spelling changes twice within a single reply.
+
+<figure style="margin: 1.5rem 0;">
+  <img src="{{ '/assets/img/henry-henzy/hen_hen_hen_highlighted.png' | relative_url }}"
+       alt="The Korean spelling switches from 헨리 to 헨지 and back to 헨리 while the English name remains Henry."
+       style="width: 100%; height: auto; border-radius: 12px;">
+  <figcaption>
+    <strong>One character, one reply, three Korean mentions.</strong> Henry puts down his fork (헨리), shakes his head (헨지), and raises his hand (헨리). In between, Julian addresses him correctly in English. All three Korean mentions carry the same grammatical particle, 가.
+  </figcaption>
+</figure>
 
 ## Misspellings clustered before one particle
 
