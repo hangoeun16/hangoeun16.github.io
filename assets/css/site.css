@@ -395,3 +395,69 @@ a.row:hover .t { text-decoration: underline; text-underline-offset: 4px; text-de
 .prose .half-lingual-examples > :last-child {
   margin-bottom: 4px;
 }
+
+/* Writing page — research in progress */
+.writing-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.writing-pencil {
+  width: 30px;
+  height: 24px;
+  flex: 0 0 30px;
+  overflow: visible;
+}
+
+.writing-trace {
+  stroke-dasharray: 1;
+  animation: pencil-trace 6s linear infinite;
+}
+
+.writing-pencil-body {
+  offset-path: path("M2 21 Q5 15 7 20 T12 20 T17 20 T22 20");
+  offset-anchor: 0px 0px;
+  offset-rotate: 0deg;
+  animation: pencil-write 6s linear infinite;
+}
+
+@keyframes pencil-write {
+  0%   { offset-distance: 0%; opacity: 0; }
+  4%   { offset-distance: 0%; opacity: 1; }
+  37%  { offset-distance: 100%; opacity: 1; }
+  94%  { offset-distance: 100%; opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes pencil-trace {
+  0%, 4% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  37%, 94% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .writing-pencil-body {
+    animation: none;
+    offset-distance: 100%;
+  }
+  .writing-trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
