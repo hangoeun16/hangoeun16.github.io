@@ -461,3 +461,7 @@ a.row:hover .t { text-decoration: underline; text-underline-offset: 4px; text-de
     stroke-dashoffset: 0;
   }
 }
+
+img[src$="/whos-theo-balanced.png"] {
+  filter: contrast(.7) brightness(1.07) sepia(.22) hue-rotate(5deg) saturate(.73) opacity(.78);
+}
